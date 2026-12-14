@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex und MyFundedFutures</title>
-<meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex und MyFundedFutures: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
+<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex, MyFundedFutures und FTMO Futures</title>
+<meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex, MyFundedFutures und FTMO Futures: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
 <meta property="og:title" content="Payout-Kompass für Prop-Trader">
-<meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex oder MyFundedFutures auf einen Blick.">
+<meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex, MyFundedFutures oder FTMO Futures auf einen Blick.">
 <meta name="robots" content="index,follow">
 <style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -113,6 +113,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps i{height:34px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--faint)}
 .steps i.on{background:var(--accent);color:var(--paper)}
 .steps.three{grid-template-columns:repeat(3,1fr)}
+.steps.four{grid-template-columns:repeat(4,1fr)}
 .lines{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px}
 .lines li{display:flex;gap:10px;align-items:flex-start}
 .lines li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--faint)}
@@ -149,18 +150,19 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Für Trader bei Topstep, Apex und MyFundedFutures</div>
+    <div class="eyebrow">Für Trader bei Topstep, Apex, MyFundedFutures und FTMO Futures</div>
     <h1>Payout-Kompass</h1>
     <p>Trag deine Tagesergebnisse ein oder lade den Trade-Export. Du siehst sofort, wie viel Puffer du bis zur Verlustgrenze hast, wie viele Gewinntage noch fehlen und wie viel du auszahlen kannst.</p>
-    <div class="facts"><span class="fact">Topstep · Apex · MyFundedFutures</span><span class="fact">Prüfung und Funded-Konto</span><span class="fact">50K · 100K · 150K</span><span class="fact">Regeln Stand Oktober 2026</span><span class="fact">Deine Daten bleiben in deinem Browser</span></div>
+    <div class="facts"><span class="fact">Topstep · Apex · MyFundedFutures · FTMO Futures</span><span class="fact">Prüfung und Funded-Konto</span><span class="fact">50K · 100K · 150K</span><span class="fact">Regeln Stand Oktober 2026</span><span class="fact">Deine Daten bleiben in deinem Browser</span></div>
   </header>
 
   <section class="tool" aria-label="Rechner">
     <div class="panel" id="eingabe">
       <h2>Dein Konto</h2>
-      <div class="fld"><span class="lbl">Firma</span><div class="seg" id="seg-firm"><button data-v="topstep">Topstep</button><button data-v="apex">Apex</button><button data-v="mffu">MyFundedFutures</button></div></div>
+      <div class="fld"><span class="lbl">Firma</span><div class="seg" id="seg-firm"><button data-v="topstep">Topstep</button><button data-v="apex">Apex</button><button data-v="mffu">MyFundedFutures</button><button data-v="ftmo">FTMO Futures</button></div></div>
       <div class="fld"><span class="lbl">Kontoart</span><div class="seg" id="seg-type"><button data-v="xfa">Express Funded (XFA)</button><button data-v="combine">Trading Combine</button></div></div>
       <div class="fld"><span class="lbl">Größe</span><div class="seg" id="seg-size"><button data-v="50">50K</button><button data-v="100">100K</button><button data-v="150">150K</button></div></div>
+      <div class="fld" id="f-plan" hidden><span class="lbl">Plan</span><div class="seg" id="seg-plan"><button data-v="growth">Growth</button><button data-v="pro">Pro</button></div></div>
       <div class="fld" id="f-path"><span class="lbl">Auszahlungsweg</span><div class="seg" id="seg-path"><button data-v="std">Standard</button><button data-v="cons">Konsistenz</button></div></div>
       <label class="check" id="f-paid"><input type="checkbox" id="paid"><span id="paid-t">Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.</span></label>
       <div class="fld" id="f-start" hidden><label for="startbal">Kontostand direkt nach der letzten Auszahlung ($)</label><input class="inp num" id="startbal" inputmode="decimal" placeholder="z. B. 1500"></div>
@@ -228,6 +230,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
       <details><summary>Und im Trading Combine?</summary><p>Das Gewinnziel liegt bei 3.000 $ (50K), 6.000 $ (100K) und 9.000 $ (150K). Dein bester Tag darf höchstens 55 % des Gewinns ausmachen. Ist er größer, steigt dein Ziel, bis er 55 % entspricht. Der Rechner zeigt dir das neue Ziel direkt an.</p></details>
       <details><summary>Wie rechnet Apex?</summary><p>Der Rechner nutzt die EOD-Konten von Apex. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) bei 2.000 $, 3.000 $ oder 4.000 $ Verlustgrenze, die zum Tagesende nachzieht. Es gibt ein Tageslimit, aber keine Konsistenzregel. Im Performance-Konto stoppt die Grenze bei Startkapital plus 100 $. Für eine Auszahlung brauchst du 5 Tage mit mindestens 250 $ (50K), 300 $ (100K) oder 350 $ (150K) Gewinn, und kein Tag darf 50 % des Gewinns seit der letzten Auszahlung erreichen. Auszahlbar ist nur, was über Startkapital plus Verlustgrenze plus 100 $ liegt, mit festen Obergrenzen je Auszahlung und höchstens 6 Auszahlungen. Du behältst 100 %. Ausführlich: <a href="apex-auszahlungsregeln">Apex Auszahlungsregeln erklärt</a>.</p></details>
       <details><summary>Wie rechnet MyFundedFutures?</summary><p>Der Rechner nutzt den Rapid-Plan. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) in mindestens 2 Tagen, dein bester Tag darf höchstens 50 % des Gewinns ausmachen. Im Funded-Konto gibt es keine Konsistenzregel. Sobald dein Kontostand über dem Puffer von 2.100 $ (50K), 3.100 $ (100K) oder 4.600 $ (150K) liegt, kannst du täglich alles darüber auszahlen, mindestens 500 $. Du behältst 90 %. Wichtig: Im Funded-Konto zieht die Grenze in Echtzeit nach, bis sie bei +100 $ stehen bleibt. Ausführlich: <a href="myfundedfutures-auszahlungsregeln">MyFundedFutures Auszahlungsregeln erklärt</a>.</p></details>
+      <details><summary>Wie rechnet FTMO Futures?</summary><p>Wähle Growth oder Pro. In der Evaluation brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K). Die Verlustgrenze zieht zum Tagesende nach und bleibt beim Startkapital stehen. Dein bester Tag darf bei Growth höchstens 40 %, bei Pro höchstens 50 % des Gewinns ausmachen, und Pro hat ein festes Tageslimit. Im Sim-Funded-Konto brauchst du pro Zyklus 4 Tage (Growth) oder 5 Tage (Pro) mit einem Mindestgewinn je Tag. Auszahlbar sind bei Growth 50 %, bei Pro bis zu 100 % des Gewinns über dem Startkapital, bis zur Obergrenze je Kontogröße. Du behältst 90 %. Ausführlich: <a href="ftmo-futures-auszahlungsregeln">FTMO Futures Auszahlungsregeln erklärt</a>.</p></details>
     </div>
     <p style="margin:0">Alle Auszahlungsregeln ausführlich mit Rechenbeispielen: <a href="topstep-auszahlungsregeln">Topstep Auszahlungsregeln 2026 einfach erklärt</a></p>
     <p style="margin:0">Noch unentschlossen, welche Firma? Der <a href="vergleich">Prop Firm Vergleich 2026</a> stellt Topstep, Apex, FTMO und sieben weitere nebeneinander.</p>
@@ -248,7 +251,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
   <footer>
     <span>Unabhängiges Werkzeug. Nicht mit Topstep, Apex oder MyFundedFutures verbunden oder von ihnen geprüft. Alle Namen sind Marken ihrer Inhaber.</span>
     <span>Regeln laut den offiziellen Hilfeseiten der Firmen, Stand Oktober 2026, ohne Gewähr. Maßgeblich ist immer das Dashboard deiner Firma. Keine Anlageberatung.</span>
-    <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="myfundedfutures-auszahlungsregeln">Ratgeber: MyFundedFutures Auszahlungsregeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+    <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="myfundedfutures-auszahlungsregeln">Ratgeber: MyFundedFutures Auszahlungsregeln</a> · <a href="ftmo-futures-auszahlungsregeln">Ratgeber: FTMO Futures Auszahlungsregeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
   </footer>
 </div>
 
@@ -267,7 +270,17 @@ const FIRMS = {
   mffu: {name: "MyFundedFutures", eval: "Prüfung (Rapid)", funded: "Sim Funded (Rapid)", split: 0.9, minPayout: 500, sizes: {
     50:  {mll:2000, target:3000, buffer:2100},
     100: {mll:3000, target:6000, buffer:3100},
-    150: {mll:4500, target:9000, buffer:4600}}}
+    150: {mll:4500, target:9000, buffer:4600}}},
+  /* FTMO Futures (ftmo.com/en/futures/trading-objectives-and-rules, Stand Dezember 2026). wd = auszahlbarer Anteil vom Gewinn über dem Startkapital */
+  ftmo: {name: "FTMO Futures", eval: "Evaluation", funded: "Sim-Funded", split: 0.9, minPayout: 20, plans: {
+    growth: {
+      50:  {mll:2000, target:3000, cons:0.4, dll:1000, evalDll:false, minDay:150, days:4, wd:0.5, cap:2500},
+      100: {mll:3000, target:6000, cons:0.4, dll:2000, evalDll:false, minDay:300, days:4, wd:0.5, cap:3000},
+      150: {mll:4500, target:9000, cons:0.4, dll:3000, evalDll:false, minDay:450, days:4, wd:0.5, cap:4000}},
+    pro: {
+      50:  {mll:3000, target:3000, cons:0.5, dll:1000, evalDll:true, minDay:200, days:5, wd:1, cap:5000},
+      100: {mll:4500, target:6000, cons:0.5, dll:1500, evalDll:true, minDay:300, days:5, wd:1, cap:6000},
+      150: {mll:6000, target:9000, cons:0.5, dll:2000, evalDll:true, minDay:500, days:5, wd:1, cap:8000}}}}
 };
 const WIN_DAY = 150;
 const WAITLIST_ENDPOINT = "/"; // Netlify Forms (Formular "warteliste")
@@ -282,9 +295,9 @@ const dLabel = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso |
 
 /* Zustand */
 const LS = "payout-kompass.v1";
-let S = {firm: "topstep", type: "xfa", size: 50, path: "std", paid: false, startBal: "", pcount: 1, dll: false, days: [], example: false};
+let S = {firm: "topstep", type: "xfa", size: 50, path: "std", plan: "growth", paid: false, startBal: "", pcount: 1, dll: false, days: [], example: false};
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
-function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; }
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; if (S.plan !== "pro") S.plan = "growth"; }
 function loadDemo(){
   const base = new Date(); const out = []; let k = 0;
   const vals = [-420, 310, 185, -260, 690, 95, 240, -150, 420];
@@ -303,7 +316,7 @@ const ok = (c, t) => ({ok: !!c, t});
 
 /* Rechnung (reine Funktion). Liefert Zahlen plus eine Ansicht für die Zielkarte. */
 function compute(st){
-  const F = FIRMS[st.firm], R = F.sizes[st.size];
+  const F = FIRMS[st.firm], R = F.plans ? F.plans[st.plan === "pro" ? "pro" : "growth"][st.size] : F.sizes[st.size];
   const days = st.days.filter(d => isFinite(d.pnl)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const best = days.reduce((m, d) => Math.max(m, d.pnl), 0);
   const res = {F, R, days, best, dd: R.mll};
@@ -315,7 +328,7 @@ function compute(st){
     const lock = st.firm === "apex" ? Infinity : st.firm === "mffu" ? start + 100 : start;
     const w = walk(days, start, start - R.mll, R.mll, lock);
     const profit = w.bal - start;
-    const consMax = st.firm === "topstep" ? 0.55 : st.firm === "mffu" ? 0.5 : null;
+    const consMax = st.firm === "topstep" ? 0.55 : st.firm === "mffu" ? 0.5 : st.firm === "ftmo" ? R.cons : null;
     const target = consMax ? Math.max(R.target, best / consMax) : R.target;
     const minDays = st.firm === "topstep" ? 2 : st.firm === "mffu" ? 2 : 0;
     Object.assign(res, w, {start, mll0: start - R.mll, profit, target, remaining: Math.max(0, target - profit), buffer: w.bal - w.mll});
@@ -385,6 +398,32 @@ function compute(st){
     V.amountH = n > 6 ? "" : `Du bekommst 100 %. Auszahlbar ist nur, was über ${usd(safety)} liegt, höchstens ${usd(cap)} bei dieser Auszahlung. Mindestens ${usd(F.minPayout)}.`;
     V.extraL = `Tage ab ${R.minDay} $`; V.extra = String(qual);
   }
+  else if (st.firm === "ftmo"){ /* FTMO Futures, Sim-Funded */
+    const init = st.size * 1000, pro = st.plan === "pro";
+    const start = st.paid ? (parseNum(st.startBal) || init) : init;
+    const mll0 = st.paid ? Math.max(init - R.mll, Math.min(init, start - R.mll)) : init - R.mll;
+    const w = walk(days, start, mll0, R.mll, init);
+    const profit = w.bal - start, above = Math.max(0, w.bal - init);
+    const qual = days.filter(d => d.pnl >= R.minDay).length;
+    const byNew = st.paid ? Math.max(0, profit) * 2 : Infinity;
+    const amount = Math.max(0, Math.min(above * R.wd, byNew, R.cap));
+    const conds = [ok(qual >= R.days, `${R.days} Tage mit mindestens ${usd(R.minDay)} Gewinn: ${Math.min(qual, R.days)} von ${R.days}`),
+                   ok(above > 0, `Gewinn über dem Startkapital von ${usd(init)}: ${usd2(above)}`)];
+    if (st.paid) conds.push(ok(profit > 0, `Neuer Gewinn seit der letzten Auszahlung: ${usd2(profit)}. Mindestens die Hälfte jeder Auszahlung muss neuer Gewinn sein.`));
+    const eligible = conds.every(c => c.ok) && !w.breach && amount >= F.minPayout;
+    Object.assign(res, w, {start, mll0, profit, eligible, amount, buffer: w.bal - w.mll});
+    V.title = `Auszahlung ${pro ? "Pro" : "Growth"}`;
+    V.steps = {n: R.days, html: Array.from({length: R.days}, (_, i) => `<i class="${qual > i ? "on" : ""}">${i+1}</i>`).join("")};
+    V.lines = conds.slice();
+    const after = w.bal - amount - w.mll;
+    if (amount >= F.minPayout && after < R.mll * 0.5) V.lines.push({info: true, t: after <= 0 ? "Achtung: Zahlst du diesen vollen Betrag aus, liegt dein Konto danach genau auf der Verlustgrenze. FTMO warnt ausdrücklich davor. Lass lieber einen Teil stehen." : `Achtung: Nach dieser Auszahlung wären es nur noch ${usd(after)} bis zur Verlustgrenze. Lass lieber einen Teil stehen.`});
+    if (st.paid) V.lines.push({info: true, t: "Wo deine Verlustgrenze nach einer Auszahlung liegt, schätzt der Rechner nur. Den genauen Wert zeigt dir FTMO im Kundenbereich."});
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt. Das Konto wäre geschlossen.`));
+    V.amountL = eligible ? "Jetzt beantragbar" : "Möglich, sobald alles grün ist";
+    V.amount = usd(amount < F.minPayout ? 0 : amount);
+    V.amountH = `Davon bekommst du 90 %: ${usd(amount * F.split)}. Höchstens ${pro ? "100" : "50"} % des Gewinns über dem Startkapital, Obergrenze ${usd(R.cap)} pro Auszahlung. Ein neuer Zyklus beginnt nach jeder Auszahlung.`;
+    V.extraL = `Tage ab ${R.minDay} $`; V.extra = String(qual);
+  }
   else { /* MyFundedFutures Rapid, Sim Funded */
     const lock = 100;
     const start = st.paid ? (parseNum(st.startBal) || R.buffer) : 0;
@@ -410,7 +449,7 @@ function compute(st){
   res.riskTrade = Math.max(0, Math.floor(res.buffer * 0.10 / 25) * 25);
   res.riskDay = Math.max(0, Math.floor(res.buffer * 0.25 / 25) * 25);
   res.mnq = Math.floor(res.riskTrade / (30 * 2)); res.mes = Math.floor(res.riskTrade / (10 * 5));
-  const dllOn = st.firm === "apex" || (st.firm === "topstep" && st.dll);
+  const dllOn = st.firm === "apex" || (st.firm === "topstep" && st.dll) || (st.firm === "ftmo" && (!evalMode || R.evalDll));
   let dllAmt = R.dll; if (st.firm === "apex" && !evalMode){ const pr = res.bal - st.size * 1000; dllAmt = R.paDll.filter(([from]) => pr >= from).pop()[1]; }
   if (dllOn && dllAmt){ res.dll = dllAmt; res.dllHit = days.filter(d => d.pnl <= -dllAmt).map(d => d.date); }
   return res;
@@ -428,18 +467,20 @@ function renderRows(){
 const PAID_TXT = {
   topstep: "Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.",
   apex: "Ich hatte in diesem Performance-Konto schon eine Auszahlung. Die Grenze liegt dann fest 100 $ über dem Startkapital.",
-  mffu: "Ich hatte in diesem Konto schon eine Auszahlung. Die Grenze liegt dann fest bei +100 $."
+  mffu: "Ich hatte in diesem Konto schon eine Auszahlung. Die Grenze liegt dann fest bei +100 $.",
+  ftmo: "Ich hatte in diesem Konto schon eine Auszahlung. Dann zählen nur die Tage seit dieser Auszahlung."
 };
 function render(rows = true){
   const F = FIRMS[S.firm];
-  setSeg("seg-firm", S.firm); setSeg("seg-type", S.type); setSeg("seg-size", S.size); setSeg("seg-path", S.path);
+  setSeg("seg-firm", S.firm); setSeg("seg-type", S.type); setSeg("seg-size", S.size); setSeg("seg-path", S.path); setSeg("seg-plan", S.plan);
   $("#seg-type").querySelector('[data-v="xfa"]').textContent = F.funded;
   $("#seg-type").querySelector('[data-v="combine"]').textContent = F.eval;
   const funded = S.type === "xfa";
   $("#f-path").hidden = !(funded && S.firm === "topstep");
+  $("#f-plan").hidden = S.firm !== "ftmo";
   $("#f-paid").hidden = !funded; $("#paid-t").textContent = PAID_TXT[S.firm]; $("#paid").checked = S.paid;
   $("#f-start").hidden = !(funded && S.paid); $("#startbal").value = S.startBal;
-  $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : "z. B. 1500";
+  $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : S.firm === "ftmo" ? `z. B. ${(S.size * 1000 + 1000).toLocaleString("de-DE")}` : "z. B. 1500";
   $("#f-pcount").hidden = !(funded && S.paid && S.firm === "apex"); $("#pcount").value = String(S.pcount || 1);
   $("#f-dll").hidden = S.firm !== "topstep"; $("#dll").checked = S.dll;
   $("#example").hidden = !S.example;
@@ -459,7 +500,7 @@ function render(rows = true){
   if (r.dll){ $("#r-extra-l").textContent = "Tageslimit"; $("#r-extra").textContent = usd(r.dll) + (r.dllHit.length ? ` · ${r.dllHit.length}× erreicht` : ""); }
   else { $("#r-extra-l").textContent = V.extraL; $("#r-extra").textContent = V.extra; }
   $("#g-title").textContent = V.title;
-  const steps = $("#g-steps"); steps.className = "steps" + (V.steps.n === 3 ? " three" : ""); steps.innerHTML = V.steps.html;
+  const steps = $("#g-steps"); steps.className = "steps" + (V.steps.n === 3 ? " three" : V.steps.n === 4 ? " four" : ""); steps.innerHTML = V.steps.html;
   $("#g-lines").innerHTML = V.lines.map(c => `<li class="${c.info ? "" : c.ok ? "ok" : "no"}">${c.t}</li>`).join("");
   $("#g-amount-l").textContent = V.amountL; $("#g-amount").textContent = V.amount; $("#g-amount-h").textContent = V.amountH;
   $("#k-trade").textContent = usd(r.riskTrade); $("#k-day").textContent = usd(r.riskDay);
@@ -515,7 +556,7 @@ async function importFile(file){
 /* Ereignisse */
 document.addEventListener("click", e => {
   const sb = e.target.closest(".seg button");
-  if (sb){ const id = sb.parentElement.id; if (id === "seg-firm"){ S.firm = sb.dataset.v; S.paid = false; S.startBal = ""; } if (id === "seg-type") S.type = sb.dataset.v; if (id === "seg-size") S.size = +sb.dataset.v; if (id === "seg-path") S.path = sb.dataset.v; render(false); return; }
+  if (sb){ const id = sb.parentElement.id; if (id === "seg-firm"){ S.firm = sb.dataset.v; S.paid = false; S.startBal = ""; } if (id === "seg-type") S.type = sb.dataset.v; if (id === "seg-size") S.size = +sb.dataset.v; if (id === "seg-path") S.path = sb.dataset.v; if (id === "seg-plan") S.plan = sb.dataset.v; render(false); return; }
   const del = e.target.closest("[data-del]"); if (del){ S.days.splice(+del.dataset.del, 1); render(); return; }
 });
 $("#add").addEventListener("click", () => { const last = S.days[S.days.length - 1]; let d = todayISO(); if (last && last.date >= d){ const n = new Date(last.date); n.setDate(n.getDate() + 1); d = n.toISOString().slice(0, 10); } S.days.push({date: d, pnl: NaN}); render(); const n = document.getElementById("p-" + (S.days.length - 1)); if (n) n.focus(); });

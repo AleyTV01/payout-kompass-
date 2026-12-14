@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>FTMO Futures Auszahlungsregeln 2026: Growth vs. Pro einfach erklärt | Payout-Kompass</title>
+<meta name="description" content="Wann kannst du bei FTMO Futures auszahlen? Growth vs. Pro, Gewinntage, Obergrenzen, Verlustgrenze und Auszahlung nach Deutschland. Alle FTMO-Futures-Regeln 2026 auf Deutsch, mit Rechenbeispielen.">
+<link rel="canonical" href="https://payout-kompass.de/ftmo-futures-auszahlungsregeln">
+<meta property="og:title" content="FTMO Futures Auszahlungsregeln 2026 einfach erklärt">
+<meta property="og:description" content="Growth oder Pro? Preise, Verlustgrenze, Konsistenzregel, Gewinntage und Auszahlungsgrenzen von FTMO Futures im Überblick, mit Rechenbeispielen.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://payout-kompass.de/ftmo-futures-auszahlungsregeln">
+<style>
+:root{
+  --bg:#F3F5F4; --paper:#FFFFFF; --sunk:#E7ECEA; --line:#D3DBD8; --ink:#11201C; --muted:#4F5F5A; --faint:#81908B;
+  --accent:#0E7A63; --accent-ink:#0A5A49; --accent-soft:#D5EDE6; --warn:#B26B00; --warn-soft:#F7E8CC;
+  --f-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-top:28px}
+a{color:var(--accent-ink)}
+.back{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.15;margin:14px 0 8px}
+.meta{color:var(--faint);font-size:14px;margin-bottom:22px}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin:44px 0 10px;line-height:1.25}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+p,li{margin:0 0 12px}
+.lead{font-size:18.5px;color:var(--muted)}
+.box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:20px 0}
+.box.warn{background:var(--warn-soft)}
+.box.warn strong{color:var(--warn)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.table-wrap{overflow-x:auto;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+tr:last-child td{border-bottom:0}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-body);font-weight:600}
+th{background:var(--sunk);font-weight:600}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.calc p{margin:4px 0}
+.calc .result{font-weight:700;color:var(--accent-ink);margin-top:10px}
+.cta{background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;margin:40px 0;text-align:center}
+.cta p{margin:0 0 16px;opacity:.9}
+.cta a{display:inline-block;background:var(--accent);color:#04130F;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px}
+.cta a.ghost{background:transparent;color:var(--paper);border:1px solid currentColor}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{color:var(--faint);font-size:12.5px;padding-top:18px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:40px;display:grid;gap:6px}
+footer a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wann kann ich bei FTMO Futures die erste Auszahlung beantragen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sobald du im Sim-Funded-Konto genug Gewinntage gesammelt hast: 4 Tage bei Growth oder 5 Tage bei Pro, jeweils mit einem Mindestgewinn (50K-Konto: 150 $ bzw. 200 $). Dazu brauchst du Gewinn über dem Startkapital."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie viel kann ich bei FTMO Futures auszahlen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bei Growth bis zu 50 %, bei Pro bis zu 100 % deines Gewinns über dem Startkapital. Pro Antrag gilt eine Obergrenze: 2.500 $, 3.000 $ oder 4.000 $ bei Growth und 5.000 $, 6.000 $ oder 8.000 $ bei Pro, je nach Kontogröße. Davon behältst du 90 %."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was ist der Unterschied zwischen Growth und Pro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Growth ist günstiger, hat in der Evaluation kein Tageslimit und im Sim-Funded-Konto nur ein weiches. Pro kostet mehr und hat ein hartes Tageslimit, bietet dafür mehr Abstand zur Verlustgrenze, volle Auszahlungen und höhere Obergrenzen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gibt es bei FTMO Futures eine Konsistenzregel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nur in der Evaluation: Dein bester Tag darf höchstens 40 % (Growth) oder 50 % (Pro) des Gesamtgewinns ausmachen. Im Sim-Funded-Konto gibt es keine Konsistenzregel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie bekomme ich das Geld von FTMO Futures nach Deutschland?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "FTMO zahlt in US-Dollar aus, per Wise, Banküberweisung über Revolut, Visa Direct, Mastercard Send oder Kryptowährung. Die kleinste mögliche Auszahlung liegt bei 20 $."
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Payout-Kompass">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://payout-kompass.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payout-Kompass: Wann kannst du auszahlen? Rechner und Ratgeber für Prop-Trader">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header>
+  <a class="back" href="/">← Zum Payout-Kompass Rechner</a>
+</header>
+
+<main>
+<article>
+  <div class="eyebrow">Ratgeber</div>
+  <h1>FTMO Futures Auszahlungsregeln 2026 einfach erklärt</h1>
+  <div class="meta">Stand: Dezember 2026 · Lesezeit ca. 8 Minuten</div>
+
+  <p class="lead">FTMO kennen die meisten von den CFD-Challenges. Seit Herbst 2026 gibt es mit FTMO Futures ein eigenes Angebot für CME-Futures, mit eigenen Regeln, eigenem Abo und eigenen Auszahlungen. Wer die CFD-Regeln im Kopf hat, liegt hier oft daneben. Hier findest du alles, was für deine Auszahlung zählt, für beide Pläne: Growth und Pro.</p>
+
+  <div class="box">
+    <strong>Das Wichtigste in Kürze</strong>
+    <ul>
+      <li>Es gibt zwei Pläne: <strong>Growth</strong> (günstiger, lockerere Regeln) und <strong>Pro</strong> (mehr Spielraum, höhere Auszahlungen).</li>
+      <li>Nach einer einzigen Evaluation bekommst du ein Sim-Funded-Konto. Dort gibt es kein Gewinnziel und keine Konsistenzregel mehr.</li>
+      <li>Für eine Auszahlung brauchst du pro Zyklus <strong>4 Tage</strong> (Growth) oder <strong>5 Tage</strong> (Pro) mit einem Mindestgewinn.</li>
+      <li>Growth zahlt bis zu <strong>50 %</strong>, Pro bis zu <strong>100 %</strong> deines Gewinns aus, jeweils bis zu einer Obergrenze. Du behältst 90 %.</li>
+      <li>Die Verlustgrenze zieht zum Tagesende nach und bleibt beim Startkapital stehen.</li>
+    </ul>
+  </div>
+
+  <h2>Growth und Pro im Vergleich (50K-Konto)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>50K-Konto</th><th>Growth</th><th>Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Preis</td><td>119 $ pro Monat</td><td>139 $ pro Monat</td></tr>
+        <tr><td>Gewinnziel</td><td>3.000 $</td><td>3.000 $</td></tr>
+        <tr><td>Verlustgrenze (Tagesende)</td><td>2.000 $</td><td>3.000 $</td></tr>
+        <tr><td>Tageslimit Evaluation</td><td>keins</td><td>1.000 $ (hart)</td></tr>
+        <tr><td>Konsistenz Evaluation</td><td>bester Tag ≤ 40 %</td><td>bester Tag ≤ 50 %</td></tr>
+        <tr><td>Tageslimit Sim-Funded</td><td>1.000 $ (weich)</td><td>1.000 $ (hart)</td></tr>
+        <tr><td>Tage für Auszahlung</td><td>4 Tage ab 150 $</td><td>5 Tage ab 200 $</td></tr>
+        <tr><td>Auszahlbar</td><td>50 % des Gewinns</td><td>100 % des Gewinns</td></tr>
+        <tr><td>Obergrenze je Auszahlung</td><td>2.500 $</td><td>5.000 $</td></tr>
+        <tr><td>Dein Anteil</td><td>90 %</td><td>90 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Alle Kontogrößen</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Plan und Größe</th><th>Preis/Monat</th><th>Verlustgrenze</th><th>Tageslimit Funded</th><th>Auszahlungstage</th><th>Obergrenze</th></tr></thead>
+      <tbody>
+        <tr><td>Growth 50K</td><td>119 $</td><td>2.000 $</td><td>1.000 $</td><td>4 × 150 $</td><td>2.500 $</td></tr>
+        <tr><td>Growth 100K</td><td>169 $</td><td>3.000 $</td><td>2.000 $</td><td>4 × 300 $</td><td>3.000 $</td></tr>
+        <tr><td>Growth 150K</td><td>229 $</td><td>4.500 $</td><td>3.000 $</td><td>4 × 450 $</td><td>4.000 $</td></tr>
+        <tr><td>Pro 50K</td><td>139 $</td><td>3.000 $</td><td>1.000 $</td><td>5 × 200 $</td><td>5.000 $</td></tr>
+        <tr><td>Pro 100K</td><td>199 $</td><td>4.500 $</td><td>1.500 $</td><td>5 × 300 $</td><td>6.000 $</td></tr>
+        <tr><td>Pro 150K</td><td>269 $</td><td>6.000 $</td><td>2.000 $</td><td>5 × 500 $</td><td>8.000 $</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Die Gewinnziele sind bei beiden Plänen gleich: 3.000 $ (50K), 6.000 $ (100K) und 9.000 $ (150K).</p>
+
+  <h2>Die Evaluation: einmal bestehen, ohne Zeitlimit</h2>
+  <p>FTMO Futures hat nur eine Prüfungsphase. Du zahlst ein monatliches Abo, eine Aktivierungsgebühr gibt es nicht. Ein Zeitlimit gibt es auch nicht. Verletzt du eine Regel, bekommst du zum nächsten Abrechnungstermin ein neues Konto, oder du startest sofort neu, wenn du die Reset-Gebühr zahlst (zum Beispiel 109 $ bei Growth 50K).</p>
+
+  <h3>Die Verlustgrenze</h3>
+  <p>Die Grenze liegt zu Beginn 2.000 $ (Growth 50K) beziehungsweise 3.000 $ (Pro 50K) unter deinem Startkapital. Sie wird nur zum Tagesende nachgezogen, abhängig von deinem höchsten Schlussstand. Erreicht sie dein Startkapital, bleibt sie dort für immer stehen. Wichtig: Die Grenze gilt für deine <strong>Equity</strong>, also inklusive offener Positionen. Auch mitten am Tag darfst du sie nicht berühren.</p>
+
+  <h3>Die Konsistenzregel</h3>
+  <p>Dein bester Tag darf bei Growth höchstens 40 %, bei Pro höchstens 50 % deines Gesamtgewinns ausmachen. Ein Regelbruch ist das nicht: Liegst du darüber, musst du einfach weiterhandeln, bis das Verhältnis passt.</p>
+  <div class="calc">
+    <p><strong>Rechenbeispiel Pro, bester Tag 2.000 $</strong></p>
+    <p>Höchstens 50 % erlaubt: 2.000 $ ÷ 0,5 = 4.000 $</p>
+    <p class="result">Statt 3.000 $ brauchst du dann 4.000 $ Gesamtgewinn, solange 2.000 $ dein bester Tag bleibt.</p>
+  </div>
+  <p>Ein Handelstag läuft bei FTMO Futures von 18:00 Uhr bis 16:10 Uhr New Yorker Zeit, also meist von 0:00 Uhr bis 22:10 Uhr deutscher Zeit.</p>
+
+  <h2>Das Sim-Funded-Konto: so kommst du an Geld</h2>
+  <p>Nach der Evaluation startet dein Sim-Funded-Konto wieder beim vollen Startkapital, also zum Beispiel bei 50.000 $. Die Verlustgrenze funktioniert wie in der Prüfung. Neu ist das Tageslimit: Bei <strong>Growth</strong> ist es weich, deine Positionen werden geschlossen und du kannst am nächsten Tag weiterhandeln. Bei <strong>Pro</strong> ist es hart, das Konto wird sofort geschlossen.</p>
+  <p>Außerdem startest du mit weniger Kontrakten. Beim 50K-Konto sind es anfangs 2 Mini-Kontrakte, ab 1.000 $ Gewinn über dem Startkapital 3 und ab 2.000 $ dann 5. Fällt dein Gewinn wieder, sinkt auch die Zahl. Größere Konten skalieren entsprechend.</p>
+
+  <h3>Die vier Bedingungen für eine Auszahlung</h3>
+  <ol>
+    <li><strong>Gewinntage:</strong> Im aktuellen Zyklus brauchst du 4 Tage (Growth) oder 5 Tage (Pro), an denen du jeweils mindestens den Tagesgewinn deiner Kontogröße machst, beim 50K-Konto 150 $ bzw. 200 $.</li>
+    <li><strong>Auszahlbarer Anteil:</strong> Bei Growth kannst du höchstens 50 % deines Gewinns über dem Startkapital beantragen, bei Pro bis zu 100 %.</li>
+    <li><strong>Obergrenze:</strong> Pro Antrag gibt es höchstens 2.500 $ bis 4.000 $ (Growth) oder 5.000 $ bis 8.000 $ (Pro), je nach Kontogröße.</li>
+    <li><strong>Neuer Gewinn:</strong> Mindestens die Hälfte jeder Auszahlung muss aus Gewinn stammen, den du im aktuellen Zyklus gemacht hast.</li>
+  </ol>
+  <p>Nach jeder Auszahlung beginnt ein neuer Zyklus. Von jedem ausgezahlten Betrag bekommst du 90 %. Der kleinste mögliche Betrag liegt bei 20 $.</p>
+
+  <div class="calc">
+    <p><strong>Rechenbeispiel Growth 50K</strong></p>
+    <p>Kontostand: 52.000 $, also 2.000 $ Gewinn über dem Startkapital</p>
+    <p>Höchstens 50 %: 1.000 $ (unter der Obergrenze von 2.500 $)</p>
+    <p class="result">Bei dir kommen an: 1.000 $ × 90 % = 900 $. Die anderen 1.000 $ bleiben im Konto und zählen bei der nächsten Auszahlung mit.</p>
+  </div>
+
+  <div class="calc">
+    <p><strong>Rechenbeispiel zur Regel „neuer Gewinn“</strong></p>
+    <p>Aus dem letzten Zyklus stehen noch 2.000 $ Gewinn im Konto, im neuen Zyklus kamen 400 $ dazu.</p>
+    <p class="result">Du kannst höchstens 800 $ beantragen: 400 $ neu plus 400 $ aus dem alten Gewinn.</p>
+  </div>
+
+  <div class="box warn">
+    <strong>Achtung bei Pro:</strong> Pro erlaubt dir, deinen ganzen Gewinn auszuzahlen. Steht deine Verlustgrenze aber schon fest beim Startkapital, liegt dein Konto nach einer vollen Auszahlung genau auf der Grenze. FTMO warnt in seinen Hilfeseiten ausdrücklich davor. Lass lieber einen Teil als Puffer stehen.
+  </div>
+
+  <h2>Der Weg ins Live-Konto</h2>
+  <p>Ins Live-Funded-Konto kommst du nicht automatisch, sondern nur auf Einladung, nachdem FTMO deinen Handel im Sim-Funded-Konto geprüft hat. Dort gilt nur noch die Verlustgrenze, ein Tageslimit gibt es nicht mehr. Dein Live-Konto startet mit einem Sicherheitspuffer in Höhe der Verlustgrenze, beim kleinsten Konto 2.000 $. Hast du diesen Puffer einmal erwirtschaftet, kannst du täglich alles darüber auszahlen, ohne Obergrenze und weiter mit 90 % Anteil. Für Live-Marktdaten fällt eine Gebühr an, eine Börse übernimmt FTMO.</p>
+  <p>Wechselst du ins Live-Konto, werden Sim-Funded-Konten ohne Auszahlung und laufende Evaluations geschlossen. Die letzte Zahlung dafür bekommst du zurück, Reset-Gebühren aber nicht.</p>
+
+  <h2>So kommt das Geld nach Deutschland</h2>
+  <p>Ausgezahlt wird in US-Dollar. Du kannst wählen zwischen Wise, Banküberweisung über Revolut, Sofortauszahlung per Visa Direct oder Mastercard Send und Kryptowährungen (zum Beispiel Bitcoin oder USDC). Beim Antrag werden alle offenen Positionen geschlossen, danach kannst du gleich weiterhandeln, während FTMO den Antrag prüft. Nach der Freigabe bestätigst du die Rechnung im Kundenbereich.</p>
+  <p>Denk an die Steuer: FTMO führt keine Steuern für dich ab. Auszahlungen von Prop-Firmen sind in Deutschland in der Regel steuerpflichtig, wie genau, klärst du am besten mit einem Steuerberater.</p>
+
+  <h2>Typische Fehler bei FTMO Futures</h2>
+  <ul>
+    <li><strong>CFD-Regeln im Kopf:</strong> Die bekannten Regeln von der FTMO-CFD-Challenge, wie 10 % Maximalverlust oder die Auszahlung nach 14 Tagen, gelten bei Futures nicht.</li>
+    <li><strong>Tage knapp verfehlt:</strong> Ein Tag mit 140 $ statt 150 $ zählt bei Growth 50K nicht als Gewinntag. Es zählt dein geschlossenes Ergebnis am Tagesende.</li>
+    <li><strong>Hartes Tageslimit bei Pro:</strong> Wer bei Pro an einem schlechten Tag weiterhandelt, verliert nicht nur den Tag, sondern das ganze Konto.</li>
+    <li><strong>Zu wenig Kontrakte eingeplant:</strong> Im Sim-Funded-Konto startest du mit weniger Kontrakten als in der Evaluation. Plane deine Positionsgröße neu.</li>
+  </ul>
+
+  <div class="cta">
+    <p>Der Payout-Kompass rechnet jetzt auch FTMO Futures: Wie viele Gewinntage fehlen dir noch, und wie viel kannst du auszahlen?</p>
+    <a href="/">Zum Rechner</a>
+    <a class="ghost" href="/vergleich">Prop-Firmen vergleichen</a>
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <details>
+    <summary>Wann kann ich bei FTMO Futures die erste Auszahlung beantragen?</summary>
+    <p>Sobald du im Sim-Funded-Konto genug Gewinntage gesammelt hast: 4 Tage bei Growth oder 5 Tage bei Pro, jeweils mit einem Mindestgewinn (50K-Konto: 150 $ bzw. 200 $). Dazu brauchst du Gewinn über dem Startkapital.</p>
+  </details>
+  <details>
+    <summary>Wie viel kann ich bei FTMO Futures auszahlen?</summary>
+    <p>Bei Growth bis zu 50 %, bei Pro bis zu 100 % deines Gewinns über dem Startkapital. Pro Antrag gilt eine Obergrenze: 2.500 $, 3.000 $ oder 4.000 $ bei Growth und 5.000 $, 6.000 $ oder 8.000 $ bei Pro, je nach Kontogröße. Davon behältst du 90 %.</p>
+  </details>
+  <details>
+    <summary>Was ist der Unterschied zwischen Growth und Pro?</summary>
+    <p>Growth ist günstiger, hat in der Evaluation kein Tageslimit und im Sim-Funded-Konto nur ein weiches. Pro kostet mehr und hat ein hartes Tageslimit, bietet dafür mehr Abstand zur Verlustgrenze, volle Auszahlungen und höhere Obergrenzen.</p>
+  </details>
+  <details>
+    <summary>Gibt es bei FTMO Futures eine Konsistenzregel?</summary>
+    <p>Nur in der Evaluation: Dein bester Tag darf höchstens 40 % (Growth) oder 50 % (Pro) des Gesamtgewinns ausmachen. Im Sim-Funded-Konto gibt es keine Konsistenzregel.</p>
+  </details>
+  <details>
+    <summary>Wie bekomme ich das Geld von FTMO Futures nach Deutschland?</summary>
+    <p>FTMO zahlt in US-Dollar aus, per Wise, Banküberweisung über Revolut, Visa Direct, Mastercard Send oder Kryptowährung. Die kleinste mögliche Auszahlung liegt bei 20 $.</p>
+  </details>
+</article>
+</main>
+
+<footer>
+  <span>Alle Angaben ohne Gewähr, Stand Dezember 2026. FTMO Futures ist ein neues Angebot, die Regeln können sich ändern. Maßgeblich sind immer die offiziellen Seiten: <a href="https://ftmo.com/en/futures/trading-objectives-and-rules/" rel="nofollow noopener" target="_blank">Trading Objectives &amp; Rules</a>, <a href="https://ftmo.com/en/futures/how-it-works/" rel="nofollow noopener" target="_blank">How it works</a> und <a href="https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/" rel="nofollow noopener" target="_blank">Auszahlung aus dem Sim-Funded-Konto</a>.</span>
+  <span>Unabhängiges Angebot. Nicht mit FTMO verbunden oder von FTMO geprüft. „FTMO“ ist eine Marke ihres Inhabers. Keine Anlage- oder Steuerberatung.</span>
+  <span><a href="/vergleich">Prop Firm Vergleich</a> · <a href="/topstep-auszahlungsregeln">Topstep Auszahlungsregeln</a> · <a href="/apex-auszahlungsregeln">Apex Auszahlungsregeln</a> · <a href="/myfundedfutures-auszahlungsregeln">MyFundedFutures Auszahlungsregeln</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+</footer>
+
+<script data-goatcounter="https://aley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
