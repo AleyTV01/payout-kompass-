@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex und MyFundedFutures</title>
+<meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex und MyFundedFutures: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
+<meta property="og:title" content="Payout-Kompass für Prop-Trader">
+<meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex oder MyFundedFutures auf einen Blick.">
+<meta name="robots" content="index,follow">
+<style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Payout-Kompass">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://payout-kompass.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payout-Kompass: Wann kannst du auszahlen? Rechner und Ratgeber für Prop-Trader">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://payout-kompass.de/">
+<link rel="canonical" href="https://payout-kompass.de/">
+</head>
+<body>
+<style>
+/* Layout: Werkzeug-Seite. Kopf mit Name und Versprechen, darunter zwei Spalten (Eingabe links, Ergebnis rechts), danach Erklärungen (FAQ), Warteliste, Fußzeile. */
+:root{
+  --bg:#F3F5F4; --paper:#FFFFFF; --sunk:#E7ECEA; --line:#D3DBD8; --ink:#11201C; --muted:#4F5F5A; --faint:#81908B;
+  --accent:#0E7A63; --accent-ink:#0A5A49; --accent-soft:#D5EDE6; --danger:#C23B2E; --danger-soft:#F6DEDA; --warn:#B26B00; --warn-soft:#F7E8CC;
+  --f-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --danger:#F07A6B; --danger-soft:#3A1E1A; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --danger:#F07A6B; --danger-soft:#3A1E1A; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 40px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-ink)}
+
+/* Kopf */
+.hero{display:grid;gap:12px;margin-bottom:26px;max-width:820px}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;font-stretch:118%;line-height:.98}
+.hero p{margin:0;color:var(--muted);font-size:17px;max-width:62ch}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.fact{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+
+/* Werkzeug */
+.tool{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media (min-width:960px){.tool{grid-template-columns:minmax(0,430px) minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:18px;min-width:0}
+.panel h2{font-size:20px;font-weight:700;font-stretch:110%}
+.fld{display:grid;gap:7px;min-width:0}
+.fld>label,.lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--sunk);padding:4px;border-radius:12px}
+.seg button{flex:1 1 auto;border:0;background:none;padding:8px 10px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.inp{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;width:100%;min-width:0}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--faint)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.days{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.days table{width:100%;border-collapse:collapse;font-size:14px}
+.days th{font-size:12px;text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;background:var(--sunk)}
+.days td{padding:4px 6px;border-top:1px solid var(--line)}
+.days td input{width:100%;border:0;background:none;padding:6px 4px;font-family:var(--f-mono);font-variant-numeric:tabular-nums;min-width:0}
+.days td input:focus{outline:none;background:var(--accent-soft);border-radius:6px}
+.days .x{border:0;background:none;color:var(--faint);cursor:pointer;width:30px;height:30px;border-radius:8px;font-size:18px;line-height:1}
+.days .x:hover{background:var(--danger-soft);color:var(--danger)}
+.days .scroll{max-height:330px;overflow:auto}
+.hint{font-size:12.5px;color:var(--faint);margin:0}
+.example{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:13.5px;color:var(--muted);display:grid;gap:8px}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Ergebnis */
+.res{display:grid;gap:18px;min-width:0}
+.status{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.status .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.big{font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:clamp(40px,7vw,64px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:.38em;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.pill.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--danger-soft);color:var(--danger)}
+.gauge{position:relative;height:16px;border-radius:8px;background:var(--danger-soft);overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:8px}
+.gauge-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv div{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.kv span{font-size:12px;color:var(--muted);font-weight:600}
+.kv b{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:18px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.card h3{font-size:18px;font-weight:700;font-stretch:108%}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps i{height:34px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+.steps i.on{background:var(--accent);color:var(--paper)}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+.lines{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px}
+.lines li{display:flex;gap:10px;align-items:flex-start}
+.lines li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:var(--faint)}
+.lines li.ok::before{background:var(--accent)}
+.lines li.no::before{background:var(--danger)}
+.amount{font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.chartbox{position:relative}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox text{font-family:var(--f-mono);font-size:11px;fill:var(--faint)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap}
+
+/* Text-Abschnitte */
+.sec{margin-top:46px;display:grid;gap:16px}
+.sec>h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;font-stretch:115%}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px}
+.faq p{margin:10px 0 0;color:var(--muted);max-width:68ch}
+.wait{background:var(--ink);color:var(--paper);border-radius:22px;padding:28px;display:grid;gap:14px}
+.wait h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;font-stretch:115%}
+.wait p{margin:0;max-width:62ch;opacity:.85}
+.wait ul{margin:0;padding-left:20px;display:grid;gap:4px;opacity:.9}
+.wait form{display:flex;gap:8px;flex-wrap:wrap}
+.wait input{flex:1 1 240px;height:46px;border-radius:12px;border:0;padding:0 14px;background:var(--paper);color:var(--ink)}
+.wait button{height:46px;border-radius:12px;border:0;padding:0 18px;font-weight:700;background:var(--accent);color:#04130F;cursor:pointer}
+.wait .msg{font-size:14px;opacity:.9}
+footer a{color:inherit}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Für Trader bei Topstep, Apex und MyFundedFutures</div>
+    <h1>Payout-Kompass</h1>
+    <p>Trag deine Tagesergebnisse ein oder lade den Trade-Export. Du siehst sofort, wie viel Puffer du bis zur Verlustgrenze hast, wie viele Gewinntage noch fehlen und wie viel du auszahlen kannst.</p>
+    <div class="facts"><span class="fact">Topstep · Apex · MyFundedFutures</span><span class="fact">Prüfung und Funded-Konto</span><span class="fact">50K · 100K · 150K</span><span class="fact">Regeln Stand Oktober 2026</span><span class="fact">Deine Daten bleiben in deinem Browser</span></div>
+  </header>
+
+  <section class="tool" aria-label="Rechner">
+    <div class="panel" id="eingabe">
+      <h2>Dein Konto</h2>
+      <div class="fld"><span class="lbl">Firma</span><div class="seg" id="seg-firm"><button data-v="topstep">Topstep</button><button data-v="apex">Apex</button><button data-v="mffu">MyFundedFutures</button></div></div>
+      <div class="fld"><span class="lbl">Kontoart</span><div class="seg" id="seg-type"><button data-v="xfa">Express Funded (XFA)</button><button data-v="combine">Trading Combine</button></div></div>
+      <div class="fld"><span class="lbl">Größe</span><div class="seg" id="seg-size"><button data-v="50">50K</button><button data-v="100">100K</button><button data-v="150">150K</button></div></div>
+      <div class="fld" id="f-path"><span class="lbl">Auszahlungsweg</span><div class="seg" id="seg-path"><button data-v="std">Standard</button><button data-v="cons">Konsistenz</button></div></div>
+      <label class="check" id="f-paid"><input type="checkbox" id="paid"><span id="paid-t">Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.</span></label>
+      <div class="fld" id="f-start" hidden><label for="startbal">Kontostand direkt nach der letzten Auszahlung ($)</label><input class="inp num" id="startbal" inputmode="decimal" placeholder="z. B. 1500"></div>
+      <div class="fld" id="f-pcount" hidden><label for="pcount">So viele Auszahlungen hattest du schon</label><select class="inp" id="pcount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <label class="check" id="f-dll"><input type="checkbox" id="dll"><span>Ich habe ein Tageslimit (Daily Loss Limit) gebucht.</span></label>
+
+      <div class="fld">
+        <span class="lbl" id="days-lbl">Tagesergebnisse netto (nach Gebühren)</span>
+        <div class="example" id="example" hidden><span>Das sind Beispieldaten.</span><button class="btn" id="clear">Eigene Daten eingeben</button></div>
+        <div class="days"><div class="scroll"><table><thead><tr><th style="width:44%">Datum</th><th>Ergebnis ($)</th><th style="width:36px"></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+        <div class="btns"><button class="btn" id="add">+ Tag hinzufügen</button><button class="btn ghost" id="demo">Beispiel laden</button></div>
+        <p class="hint" id="days-hint">Seit Kontostart, bei XFA mit Auszahlung seit der letzten Auszahlung.</p>
+      </div>
+
+      <div class="drop" id="drop">
+        <b id="drop-t">Topstep-Export laden</b>
+        <span>Zieh die CSV-Datei mit deinen Trades hierher (zum Beispiel aus TopstepX oder Tradovate) oder wähl sie aus. Die Trades werden zu Tagesergebnissen zusammengefasst. Die Datei verlässt deinen Rechner nicht.</span>
+        <div class="btns"><label class="btn" for="csv">CSV-Datei wählen</label><input type="file" id="csv" accept=".csv,text/csv" hidden></div>
+      </div>
+    </div>
+
+    <div class="res" id="ergebnis" aria-live="polite">
+      <div class="status">
+        <div class="top"><div><div class="eyebrow">Puffer bis zur Verlustgrenze</div><div class="big num" id="r-buffer">–</div></div><span class="pill" id="r-pill">–</span></div>
+        <div class="gauge" aria-hidden="true"><i id="r-gauge"></i></div>
+        <div class="gauge-l"><span>Verlustgrenze <b class="num" id="r-mll">–</b></span><span>Kontostand <b class="num" id="r-bal">–</b></span></div>
+        <div class="kv">
+          <div><span>Gewinn insgesamt</span><b id="r-profit">–</b></div>
+          <div><span>Bester Tag</span><b id="r-best">–</b></div>
+          <div><span>Handelstage</span><b id="r-days">–</b></div>
+          <div><span id="r-extra-l">Tageslimit</span><b id="r-extra">–</b></div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card" id="c-goal">
+          <h3 id="g-title">Auszahlung</h3>
+          <div class="steps" id="g-steps"></div>
+          <ul class="lines" id="g-lines"></ul>
+          <div id="g-amount-wrap"><div class="lbl" id="g-amount-l">Möglicher Betrag</div><div class="amount" id="g-amount">–</div><div class="hint" id="g-amount-h"></div></div>
+        </div>
+        <div class="card">
+          <h3>Risiko für den nächsten Tag</h3>
+          <p class="hint" style="font-size:13.5px;color:var(--muted)">Faustregel vieler Prop-Trader: höchstens 10 % des Puffers pro Trade und 25 % pro Tag. So überlebst du auch mehrere schlechte Tage.</p>
+          <div class="kv"><div><span>Pro Trade höchstens</span><b id="k-trade">–</b></div><div><span>Pro Tag höchstens</span><b id="k-day">–</b></div></div>
+          <div class="kv"><div><span>MNQ-Kontrakte bei 30 Pkt. Stop</span><b id="k-mnq">–</b></div><div><span>MES-Kontrakte bei 10 Pkt. Stop</span><b id="k-mes">–</b></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Verlauf</h3>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Kontostand am Tagesende</span><span><i style="background:var(--danger)"></i>Verlustgrenze</span></div>
+        <div class="chartbox" id="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fragen">
+    <h2>So rechnen die Firmen</h2>
+    <div class="faq">
+      <details open><summary>Wie funktioniert die Verlustgrenze (Maximum Loss Limit)?</summary><p>Die Verlustgrenze ist der niedrigste Kontostand, den du erreichen darfst. Sie liegt beim 50K-Konto 2.000 $ unter dem Start, bei 100K 3.000 $ und bei 150K 4.500 $. Am Ende jedes Handelstages zieht sie mit deinem höchsten Tagesendstand nach oben, nach unten geht sie nie. Gezählt wird auch der offene Gewinn oder Verlust während des Tages: Wer die Grenze berührt, verliert das Konto.</p></details>
+      <details><summary>Wo liegt die Grenze im Express Funded Account?</summary><p>Ein XFA startet mit 0 $ Kontostand, die Grenze also bei −2.000 $ (50K). Sie zieht mit, bis sie bei 0 $ ankommt, und bleibt dann dort. Nach der ersten Auszahlung liegt sie sofort und dauerhaft bei 0 $. Dein Puffer ist dann genau dein Kontostand.</p></details>
+      <details><summary>Wann kann ich auszahlen?</summary><p>Auf dem Standard-Weg brauchst du 5 Gewinntage mit mindestens 150 $ netto. Sie müssen nicht hintereinander liegen. Ab der zweiten Auszahlung musst du seit der letzten Auszahlung im Plus sein. Pro Antrag gehen höchstens 50 % des Kontostands, beim 50K-Konto bis 2.000 $, bei 100K bis 3.000 $, bei 150K bis 5.000 $. Du behältst 90 %.</p></details>
+      <details><summary>Was ist der Konsistenz-Weg?</summary><p>Statt 5 Gewinntagen brauchst du 3 Handelstage, und dein bester Tag darf höchstens 40 % deines gesamten Gewinns ausmachen. Dafür sind die Obergrenzen höher: 3.000 $ (50K), 4.000 $ (100K) und 6.000 $ (150K).</p></details>
+      <details><summary>Und im Trading Combine?</summary><p>Das Gewinnziel liegt bei 3.000 $ (50K), 6.000 $ (100K) und 9.000 $ (150K). Dein bester Tag darf höchstens 55 % des Gewinns ausmachen. Ist er größer, steigt dein Ziel, bis er 55 % entspricht. Der Rechner zeigt dir das neue Ziel direkt an.</p></details>
+      <details><summary>Wie rechnet Apex?</summary><p>Der Rechner nutzt die EOD-Konten von Apex. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) bei 2.000 $, 3.000 $ oder 4.000 $ Verlustgrenze, die zum Tagesende nachzieht. Es gibt ein Tageslimit, aber keine Konsistenzregel. Im Performance-Konto stoppt die Grenze bei Startkapital plus 100 $. Für eine Auszahlung brauchst du 5 Tage mit mindestens 250 $ (50K), 300 $ (100K) oder 350 $ (150K) Gewinn, und kein Tag darf 50 % des Gewinns seit der letzten Auszahlung erreichen. Auszahlbar ist nur, was über Startkapital plus Verlustgrenze plus 100 $ liegt, mit festen Obergrenzen je Auszahlung und höchstens 6 Auszahlungen. Du behältst 100 %. Ausführlich: <a href="apex-auszahlungsregeln">Apex Auszahlungsregeln erklärt</a>.</p></details>
+      <details><summary>Wie rechnet MyFundedFutures?</summary><p>Der Rechner nutzt den Rapid-Plan. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) in mindestens 2 Tagen, dein bester Tag darf höchstens 50 % des Gewinns ausmachen. Im Funded-Konto gibt es keine Konsistenzregel. Sobald dein Kontostand über dem Puffer von 2.100 $ (50K), 3.100 $ (100K) oder 4.600 $ (150K) liegt, kannst du täglich alles darüber auszahlen, mindestens 500 $. Du behältst 90 %. Wichtig: Im Funded-Konto zieht die Grenze in Echtzeit nach, bis sie bei +100 $ stehen bleibt.</p></details>
+    </div>
+    <p style="margin:0">Alle Auszahlungsregeln ausführlich mit Rechenbeispielen: <a href="topstep-auszahlungsregeln">Topstep Auszahlungsregeln 2026 einfach erklärt</a></p>
+    <p style="margin:0">Noch unentschlossen, welche Firma? Der <a href="vergleich">Prop Firm Vergleich 2026</a> stellt Topstep, Apex, FTMO und sieben weitere nebeneinander.</p>
+  </section>
+
+  <section class="sec" id="warteliste">
+    <div class="wait">
+      <div class="eyebrow" style="color:var(--accent)">In Arbeit</div>
+      <h2>Das Journal für Prop-Trader, auf Deutsch</h2>
+      <p>Wir bauen ein Trading-Journal, das Topstep-Exporte liest und dir zu jedem Trade automatisch den Chart zeigt, mit Sessions, Vortageshoch und -tief und offenen 1H/4H-Levels.</p>
+      <ul><li>Puffer, Gewinntage und Konsistenz immer im Blick</li><li>Auswertung, wann und wo du Geld verlierst</li><li>Komplett auf Deutsch</li></ul>
+      <form id="wform" name="warteliste" method="POST" data-netlify="true" netlify-honeypot="firma" novalidate><input type="hidden" name="form-name" value="warteliste"><p hidden><label>Nicht ausfüllen: <input name="firma" tabindex="-1" autocomplete="off"></label></p><input type="email" name="email" id="wmail" placeholder="deine@email.de" aria-label="E-Mail-Adresse" autocomplete="email" required><button type="submit">Auf die Warteliste</button></form>
+      <p style="font-size:13px;opacity:.75">Ich nutze deine E-Mail-Adresse nur, um dich über den Start des Journals zu informieren. Abmelden geht jederzeit mit einer kurzen Mail an payout-kompass@gmx.de. Mehr dazu in der <a href="datenschutz.html" style="color:inherit">Datenschutzerklärung</a>.</p>
+      <div class="msg" id="wmsg" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Unabhängiges Werkzeug. Nicht mit Topstep, Apex oder MyFundedFutures verbunden oder von ihnen geprüft. Alle Namen sind Marken ihrer Inhaber.</span>
+    <span>Regeln laut den offiziellen Hilfeseiten der Firmen, Stand Oktober 2026, ohne Gewähr. Maßgeblich ist immer das Dashboard deiner Firma. Keine Anlageberatung.</span>
+    <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* Regeln je Firma (offizielle Hilfeseiten, Stand Oktober 2026). mll = Abstand der Verlustgrenze */
+const FIRMS = {
+  topstep: {name: "Topstep", eval: "Trading Combine", funded: "Express Funded (XFA)", split: 0.9, minPayout: 125, sizes: {
+    50:  {mll:2000, target:3000, capStd:2000, capCons:3000, dll:1000},
+    100: {mll:3000, target:6000, capStd:3000, capCons:4000, dll:2000},
+    150: {mll:4500, target:9000, capStd:5000, capCons:6000, dll:3000}}},
+  apex: {name: "Apex", eval: "Prüfung (EOD)", funded: "Performance Account", split: 1, minPayout: 500, sizes: {
+    50:  {mll:2000, target:3000, dll:1000, paDll:[[0,1000],[3000,2000],[6000,3000]], minDay:250, ladder:[1500,1500,2000,2500,2500,3000]},
+    100: {mll:3000, target:6000, dll:1500, paDll:[[0,1750],[5000,2500],[10000,3500]], minDay:300, ladder:[2000,2500,2500,3000,4000,4000]},
+    150: {mll:4000, target:9000, dll:2000, paDll:[[0,2500],[5000,3000],[10000,4000]], minDay:350, ladder:[2500,3000,3000,3000,4000,5000]}}},
+  mffu: {name: "MyFundedFutures", eval: "Prüfung (Rapid)", funded: "Sim Funded (Rapid)", split: 0.9, minPayout: 500, sizes: {
+    50:  {mll:2000, target:3000, buffer:2100},
+    100: {mll:3000, target:6000, buffer:3100},
+    150: {mll:4500, target:9000, buffer:4600}}}
+};
+const WIN_DAY = 150;
+const WAITLIST_ENDPOINT = "/"; // Netlify Forms (Formular "warteliste")
+
+const $ = s => document.querySelector(s);
+const usd = v => (v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("de-DE", {maximumFractionDigits: 0});
+const usd2 = v => (v < 0 ? "−" : "") + "$" + Math.abs(v).toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = v => (v * 100).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " %";
+const parseNum = s => { if (s == null) return NaN; s = String(s).trim().replace(/\s|\$/g, "").replace("−", "-"); if (/^\(.*\)$/.test(s)) s = "-" + s.slice(1, -1); if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, "").replace(",", "."); else s = s.replace(/,/g, ""); return parseFloat(s); };
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const dLabel = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso || ""; const [y, m, d] = iso.split("-"); return `${d}.${m}.`; };
+
+/* Zustand */
+const LS = "payout-kompass.v1";
+let S = {firm: "topstep", type: "xfa", size: 50, path: "std", paid: false, startBal: "", pcount: 1, dll: false, days: [], example: false};
+function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; }
+function loadDemo(){
+  const base = new Date(); const out = []; let k = 0;
+  const vals = [-420, 310, 185, -260, 690, 95, 240, -150, 420];
+  for (let i = 20; out.length < vals.length; i--) { const d = new Date(base); d.setDate(d.getDate() - i); if (d.getDay() === 0 || d.getDay() === 6) continue; out.push({date: d.toISOString().slice(0, 10), pnl: vals[k++]}); }
+  S = {...S, type: "xfa", paid: false, startBal: "", pcount: 1, days: out, example: true};
+}
+
+/* Verlauf mit nachziehender Grenze (auf Basis der Tagesschlussstände) */
+function walk(days, start, mll0, trail, lock){
+  let bal = start, peak = start, mll = mll0, breach = null; const series = [];
+  for (const d of days){ bal += d.pnl; if (bal <= mll && !breach) breach = d.date; peak = Math.max(peak, bal);
+    if (trail) mll = Math.max(mll, Math.min(peak - trail, lock)); series.push({date: d.date, bal, mll}); }
+  return {bal, mll, breach, series};
+}
+const ok = (c, t) => ({ok: !!c, t});
+
+/* Rechnung (reine Funktion). Liefert Zahlen plus eine Ansicht für die Zielkarte. */
+function compute(st){
+  const F = FIRMS[st.firm], R = F.sizes[st.size];
+  const days = st.days.filter(d => isFinite(d.pnl)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const best = days.reduce((m, d) => Math.max(m, d.pnl), 0);
+  const res = {F, R, days, best, dd: R.mll};
+  const V = res.view = {lines: [], steps: null, extraL: "", extra: ""};
+  const evalMode = st.type === "combine";
+
+  if (evalMode){
+    const start = st.size * 1000;
+    const lock = st.firm === "apex" ? Infinity : st.firm === "mffu" ? start + 100 : start;
+    const w = walk(days, start, start - R.mll, R.mll, lock);
+    const profit = w.bal - start;
+    const consMax = st.firm === "topstep" ? 0.55 : st.firm === "mffu" ? 0.5 : null;
+    const target = consMax ? Math.max(R.target, best / consMax) : R.target;
+    const minDays = st.firm === "topstep" ? 2 : st.firm === "mffu" ? 2 : 0;
+    Object.assign(res, w, {start, mll0: start - R.mll, profit, target, remaining: Math.max(0, target - profit), buffer: w.bal - w.mll});
+    V.title = `Gewinnziel: ${F.eval}`;
+    const p = Math.max(0, Math.min(1, profit / target));
+    V.steps = {n: 5, html: Array.from({length: 5}, (_, i) => `<i class="${p >= (i+1)/5 ? "on" : ""}">${(i+1)*20} %</i>`).join("")};
+    V.lines.push(ok(profit >= target, `Gewinn ${usd2(profit)} von ${usd(target)}`));
+    if (consMax){ const raised = target > R.target;
+      V.lines.push(ok(!raised, raised ? `Dein bester Tag (${usd(best)}) ist mehr als ${Math.round(consMax*100)} % des Gewinns. Dein Ziel steigt auf ${usd(target)}.` : `Bester Tag höchstens ${Math.round(consMax*100)} % des Gewinns`)); }
+    else V.lines.push(ok(true, "Keine Konsistenzregel in der Prüfung"));
+    if (minDays) V.lines.push(ok(days.length >= minDays, `Mindestens ${minDays} Handelstage: ${Math.min(days.length, minDays)} von ${minDays}`));
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt.`));
+    V.amountL = "Noch bis zum Ziel"; V.amount = usd(res.remaining);
+    V.amountH = res.remaining === 0 && !w.breach ? "Ziel erreicht. Halte die Regeln bis zur Freigabe ein." : "";
+    V.extraL = "Gewinnziel"; V.extra = usd(target);
+  }
+  else if (st.firm === "topstep"){
+    const start = st.paid ? (parseNum(st.startBal) || 0) : 0;
+    const w = walk(days, start, st.paid ? 0 : -R.mll, st.paid ? 0 : R.mll, 0);
+    const profit = w.bal - start;
+    const win = days.filter(d => d.pnl >= WIN_DAY).length, traded = days.length;
+    const cap = st.path === "std" ? R.capStd : R.capCons;
+    const consPct = profit > 0 ? best / profit : null;
+    const conds = st.path === "std"
+      ? [ok(win >= 5, `5 Gewinntage mit mindestens ${usd(WIN_DAY)}: ${Math.min(win, 5)} von 5`),
+         ok(!st.paid || profit > 0, st.paid ? `Seit der letzten Auszahlung im Plus: ${usd2(profit)}` : "Erste Auszahlung: kein Mindestgewinn nötig")]
+      : [ok(traded >= 3, `3 Handelstage: ${Math.min(traded, 3)} von 3`),
+         ok(consPct != null && consPct <= 0.4, consPct == null ? "Bester Tag höchstens 40 % des Gewinns: noch kein Gewinn" : `Bester Tag ${pct(consPct)} des Gewinns (höchstens 40 %)`)];
+    const amount = Math.max(0, Math.min(w.bal * 0.5, cap));
+    const needCons = consPct != null && consPct > 0.4 ? best / 0.4 - profit : 0;
+    const eligible = conds.every(c => c.ok) && !w.breach && amount >= F.minPayout;
+    Object.assign(res, w, {start, mll0: st.paid ? 0 : -R.mll, profit, eligible, amount, buffer: w.bal - w.mll});
+    V.title = st.path === "std" ? "Auszahlung, Standard-Weg" : "Auszahlung, Konsistenz-Weg";
+    const need = st.path === "std" ? 5 : 3, have = st.path === "std" ? win : traded;
+    V.steps = {n: need, html: Array.from({length: need}, (_, i) => `<i class="${have > i ? "on" : ""}">${i+1}</i>`).join("")};
+    V.lines = conds.slice();
+    if (st.path === "cons" && needCons > 0) V.lines.push(ok(false, `Dafür fehlen noch etwa ${usd(needCons)} Gewinn, ohne einen neuen besten Tag.`));
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt. Das Konto wäre geschlossen.`));
+    V.amountL = eligible ? "Jetzt beantragbar" : "Möglich, sobald alles grün ist";
+    V.amount = usd(amount < F.minPayout ? 0 : amount);
+    V.amountH = amount < F.minPayout ? `Mindestens ${usd(F.minPayout)} pro Auszahlung, höchstens 50 % des Kontostands.` : `Davon bekommst du 90 %: ${usd(amount * F.split)}. Höchstens 50 % des Kontostands, Obergrenze ${usd(cap)}. Danach liegt die Verlustgrenze fest bei 0 $.`;
+    V.extraL = "Gewinntage ab 150 $"; V.extra = String(win);
+  }
+  else if (st.firm === "apex"){
+    const base = st.size * 1000, lock = base + 100, safety = base + R.mll + 100;
+    const start = st.paid ? (parseNum(st.startBal) || safety) : base;
+    const w = walk(days, start, st.paid ? lock : base - R.mll, st.paid ? 0 : R.mll, lock);
+    const profit = w.bal - start;
+    const qual = days.filter(d => d.pnl >= R.minDay).length;
+    const n = st.paid ? Math.min(7, (+st.pcount || 1) + 1) : 1;
+    const consPct = profit > 0 ? best / profit : null;
+    const cap = n <= 6 ? R.ladder[n - 1] : 0;
+    const amount = Math.max(0, Math.min(w.bal - safety, cap));
+    const conds = [ok(qual >= 5, `5 Tage mit mindestens ${usd(R.minDay)} Gewinn: ${Math.min(qual, 5)} von 5`),
+                   ok(consPct != null && consPct < 0.5, consPct == null ? "Bester Tag unter 50 % des Gewinns: noch kein Gewinn" : `Bester Tag ${pct(consPct)} des Gewinns (unter 50 %)`),
+                   ok(w.bal >= safety + 500, `Kontostand mindestens ${usd(safety + 500)}: aktuell ${usd2(w.bal)}`)];
+    if (n > 6) conds.push(ok(false, "Nach 6 Auszahlungen wird das Performance-Konto geschlossen."));
+    const eligible = conds.every(c => c.ok) && !w.breach && amount >= F.minPayout;
+    Object.assign(res, w, {start, mll0: st.paid ? lock : base - R.mll, profit, eligible, amount, buffer: w.bal - w.mll});
+    V.title = n <= 6 ? `Auszahlung Nr. ${n} von 6` : "Alle 6 Auszahlungen genutzt";
+    V.steps = {n: 5, html: Array.from({length: 5}, (_, i) => `<i class="${qual > i ? "on" : ""}">${i+1}</i>`).join("")};
+    V.lines = conds.slice();
+    if (consPct != null && consPct >= 0.5) V.lines.push(ok(false, `Dafür fehlen noch mehr als ${usd(best / 0.5 - profit)} Gewinn, ohne einen neuen besten Tag.`));
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt. Das Konto wäre geschlossen.`));
+    V.amountL = eligible ? "Jetzt beantragbar" : "Möglich, sobald alles grün ist";
+    V.amount = usd(amount < F.minPayout ? 0 : amount);
+    V.amountH = n > 6 ? "" : `Du bekommst 100 %. Auszahlbar ist nur, was über ${usd(safety)} liegt, höchstens ${usd(cap)} bei dieser Auszahlung. Mindestens ${usd(F.minPayout)}.`;
+    V.extraL = `Tage ab ${R.minDay} $`; V.extra = String(qual);
+  }
+  else { /* MyFundedFutures Rapid, Sim Funded */
+    const lock = 100;
+    const start = st.paid ? (parseNum(st.startBal) || R.buffer) : 0;
+    const w = walk(days, start, st.paid ? lock : -R.mll, st.paid ? 0 : R.mll, lock);
+    const profit = w.bal - start;
+    const amount = Math.max(0, w.bal - R.buffer);
+    const conds = [ok(w.bal >= R.buffer + F.minPayout, `Kontostand mindestens ${usd(R.buffer + F.minPayout)} (Puffer ${usd(R.buffer)} plus ${usd(F.minPayout)}): aktuell ${usd2(w.bal)}`),
+                   ok(true, "Keine Konsistenzregel und keine Mindesttage im Funded-Konto")];
+    const eligible = conds.every(c => c.ok) && !w.breach;
+    Object.assign(res, w, {start, mll0: st.paid ? lock : -R.mll, profit, eligible, amount, buffer: w.bal - w.mll});
+    V.title = "Tägliche Auszahlung";
+    const p = Math.max(0, Math.min(1, w.bal / (R.buffer + F.minPayout)));
+    V.steps = {n: 5, html: Array.from({length: 5}, (_, i) => `<i class="${p >= (i+1)/5 ? "on" : ""}">${(i+1)*20} %</i>`).join("")};
+    V.lines = conds.slice();
+    V.lines.push({info: true, t: "Achtung: Im Funded-Konto zieht die Grenze in Echtzeit nach, also auch mit offenen Gewinnen. Der Rechner kennt nur Tagesergebnisse, die echte Grenze kann höher liegen."});
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt. Das Konto wäre geschlossen.`));
+    V.amountL = eligible ? "Heute beantragbar" : "Möglich, sobald alles grün ist";
+    V.amount = usd(amount < F.minPayout ? 0 : amount);
+    V.amountH = `Davon bekommst du 90 %: ${usd(Math.max(0, amount) * F.split)}. Auszahlbar ist alles über dem Puffer von ${usd(R.buffer)}, mindestens ${usd(F.minPayout)}. Auszahlungen gehen täglich.`;
+    V.extraL = "Puffer"; V.extra = usd(R.buffer);
+  }
+
+  res.riskTrade = Math.max(0, Math.floor(res.buffer * 0.10 / 25) * 25);
+  res.riskDay = Math.max(0, Math.floor(res.buffer * 0.25 / 25) * 25);
+  res.mnq = Math.floor(res.riskTrade / (30 * 2)); res.mes = Math.floor(res.riskTrade / (10 * 5));
+  const dllOn = st.firm === "apex" || (st.firm === "topstep" && st.dll);
+  let dllAmt = R.dll; if (st.firm === "apex" && !evalMode){ const pr = res.bal - st.size * 1000; dllAmt = R.paDll.filter(([from]) => pr >= from).pop()[1]; }
+  if (dllOn && dllAmt){ res.dll = dllAmt; res.dllHit = days.filter(d => d.pnl <= -dllAmt).map(d => d.date); }
+  return res;
+}
+
+/* Darstellung */
+function setSeg(id, val){ document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(val)))); }
+function renderRows(){
+  const tb = $("#rows"); const f = document.activeElement; const fid = f && f.id;
+  tb.replaceChildren(...S.days.map((d, i) => { const tr = document.createElement("tr");
+    tr.innerHTML = `<td><input type="date" id="d-${i}" data-i="${i}" data-k="date" aria-label="Datum"></td><td><input id="p-${i}" data-i="${i}" data-k="pnl" inputmode="decimal" aria-label="Ergebnis in Dollar" placeholder="0"></td><td><button class="x" data-del="${i}" aria-label="Tag entfernen">×</button></td>`;
+    tr.querySelector('[data-k="date"]').value = d.date || ""; tr.querySelector('[data-k="pnl"]').value = isFinite(d.pnl) ? String(d.pnl).replace(".", ",") : ""; return tr; }));
+  if (fid){ const n = document.getElementById(fid); if (n) n.focus(); }
+}
+const PAID_TXT = {
+  topstep: "Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.",
+  apex: "Ich hatte in diesem Performance-Konto schon eine Auszahlung. Die Grenze liegt dann fest 100 $ über dem Startkapital.",
+  mffu: "Ich hatte in diesem Konto schon eine Auszahlung. Die Grenze liegt dann fest bei +100 $."
+};
+function render(rows = true){
+  const F = FIRMS[S.firm];
+  setSeg("seg-firm", S.firm); setSeg("seg-type", S.type); setSeg("seg-size", S.size); setSeg("seg-path", S.path);
+  $("#seg-type").querySelector('[data-v="xfa"]').textContent = F.funded;
+  $("#seg-type").querySelector('[data-v="combine"]').textContent = F.eval;
+  const funded = S.type === "xfa";
+  $("#f-path").hidden = !(funded && S.firm === "topstep");
+  $("#f-paid").hidden = !funded; $("#paid-t").textContent = PAID_TXT[S.firm]; $("#paid").checked = S.paid;
+  $("#f-start").hidden = !(funded && S.paid); $("#startbal").value = S.startBal;
+  $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : "z. B. 1500";
+  $("#f-pcount").hidden = !(funded && S.paid && S.firm === "apex"); $("#pcount").value = String(S.pcount || 1);
+  $("#f-dll").hidden = S.firm !== "topstep"; $("#dll").checked = S.dll;
+  $("#example").hidden = !S.example;
+  $("#days-hint").textContent = funded && S.paid ? "Nur die Tage seit der letzten Auszahlung." : "Alle Tage seit Kontostart.";
+  $("#drop-t").textContent = `${F.name}-Export laden`;
+  if (rows) renderRows();
+  const r = compute(S), V = r.view;
+  $("#r-buffer").textContent = usd(r.buffer);
+  $("#r-bal").textContent = usd2(r.bal); $("#r-mll").textContent = usd2(r.mll);
+  const span = Math.max(r.dd * 2, r.bal - r.mll);
+  $("#r-gauge").style.width = Math.max(0, Math.min(100, r.buffer / span * 100)) + "%";
+  const pill = $("#r-pill");
+  if (r.breach){ pill.className = "pill bad"; pill.textContent = `Grenze am ${dLabel(r.breach)} erreicht`; }
+  else if (r.buffer < r.dd * 0.5){ pill.className = "pill warn"; pill.textContent = "Wenig Puffer"; }
+  else { pill.className = "pill ok"; pill.textContent = "Im grünen Bereich"; }
+  $("#r-profit").textContent = usd2(r.profit); $("#r-best").textContent = usd2(r.best); $("#r-days").textContent = r.days.length;
+  if (r.dll){ $("#r-extra-l").textContent = "Tageslimit"; $("#r-extra").textContent = usd(r.dll) + (r.dllHit.length ? ` · ${r.dllHit.length}× erreicht` : ""); }
+  else { $("#r-extra-l").textContent = V.extraL; $("#r-extra").textContent = V.extra; }
+  $("#g-title").textContent = V.title;
+  const steps = $("#g-steps"); steps.className = "steps" + (V.steps.n === 3 ? " three" : ""); steps.innerHTML = V.steps.html;
+  $("#g-lines").innerHTML = V.lines.map(c => `<li class="${c.info ? "" : c.ok ? "ok" : "no"}">${c.t}</li>`).join("");
+  $("#g-amount-l").textContent = V.amountL; $("#g-amount").textContent = V.amount; $("#g-amount-h").textContent = V.amountH;
+  $("#k-trade").textContent = usd(r.riskTrade); $("#k-day").textContent = usd(r.riskDay);
+  $("#k-mnq").textContent = r.mnq; $("#k-mes").textContent = r.mes;
+  drawChart(r);
+  save();
+}
+
+function drawChart(r){
+  const box = $("#chart"); const W = Math.max(300, box.clientWidth || 600), H = 230, pl = 64, pr = 14, pt = 12, pb = 28;
+  const ser = r.series; if (!ser.length){ box.innerHTML = `<p class="hint">Trag mindestens einen Tag ein, dann erscheint hier dein Verlauf.</p>`; return; }
+  const pts = [{date: "Start", bal: r.start, mll: r.mll0}, ...ser];
+  let lo = Math.min(...pts.map(p => Math.min(p.bal, p.mll))), hi = Math.max(...pts.map(p => Math.max(p.bal, p.mll)));
+  const padv = (hi - lo) * 0.08 || 100; lo -= padv; hi += padv;
+  const x = i => pl + (W - pl - pr) * (pts.length === 1 ? 0.5 : i / (pts.length - 1)), y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo));
+  const step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))); const nice = [1, 2, 2.5, 5, 10].map(m => m * step).find(s => (hi - lo) / s <= 5) || step * 10;
+  let g = ""; for (let v = Math.ceil(lo / nice) * nice; v <= hi; v += nice) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${usd(v)}</text>`;
+  const balPath = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.bal).toFixed(1)}`).join("");
+  let mllPath = `M${x(0).toFixed(1)} ${y(pts[0].mll).toFixed(1)}`; for (let i = 1; i < pts.length; i++) mllPath += `H${x(i).toFixed(1)}V${y(pts[i].mll).toFixed(1)}`;
+  const every = Math.max(1, Math.ceil(pts.length / Math.floor((W - pl) / 64)));
+  let lastX = -1e9; const lastI = pts.length - 1;
+  const xl = pts.map((p, i) => { const keep = (i % every === 0 || i === lastI) && (x(i) - lastX >= 52) && (i === lastI || x(lastI) - x(i) >= 52 || i === 0); if (!keep) return ""; lastX = x(i); return `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === lastI ? "end" : "middle"}">${i === 0 ? "Start" : dLabel(p.date)}</text>`; }).join("");
+  const dots = pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.bal)}" r="${i === pts.length - 1 ? 5 : 3}" fill="var(--accent)" stroke="var(--paper)" stroke-width="2" data-i="${i}"/>`).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Kontostand und Verlustgrenze pro Tag">${g}<path d="${mllPath}" fill="none" stroke="var(--danger)" stroke-width="2" stroke-dasharray="5 4"/><path d="${balPath}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xl}</svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector(".tip"), svg = box.querySelector("svg");
+  svg.addEventListener("pointermove", e => { const rc = svg.getBoundingClientRect(); const sx = (e.clientX - rc.left) * W / rc.width; let bi = 0, bd = 1e9; pts.forEach((p, i) => { const d = Math.abs(x(i) - sx); if (d < bd){ bd = d; bi = i; } });
+    const p = pts[bi]; tip.hidden = false; tip.innerHTML = `<b>${bi === 0 ? "Start" : dLabel(p.date)}</b><br>Stand ${usd2(p.bal)}<br>Grenze ${usd2(p.mll)}`;
+    const left = x(bi) * rc.width / W; tip.style.left = Math.min(rc.width - 150, Math.max(0, left - 70)) + "px"; tip.style.top = Math.max(0, y(p.bal) * rc.height / H - 74) + "px"; });
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; });
+}
+
+/* CSV aus TopstepX: Trades zu Tagen zusammenfassen */
+function parseCSV(text){
+  const lines = text.replace(/\r/g, "").split("\n").filter(l => l.trim()); if (lines.length < 2) return [];
+  const split = l => { const out = []; let cur = "", q = false; for (const ch of l){ if (ch === '"') q = !q; else if (ch === "," && !q){ out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out; };
+  const head = split(lines[0]).map(h => h.trim().toLowerCase());
+  const col = (...names) => head.findIndex(h => names.includes(h));
+  const iDay = col("tradeday", "tradedate", "date", "trade date"), iExit = col("exitedat", "exittime", "soldtimestamp", "exit time", "close time"), iPnl = col("pnl", "p&l", "profit", "realized pnl", "net pnl"), iFees = col("fees"), iCom = col("commissions", "commission");
+  if (iPnl < 0 || (iDay < 0 && iExit < 0)) throw new Error("Spalten nicht erkannt");
+  const by = new Map();
+  for (const l of lines.slice(1)){ const c = split(l); const raw = (c[iDay >= 0 ? iDay : iExit] || "").trim(); const m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/) || raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) continue; const iso = raw.includes("/") ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : `${m[1]}-${m[2]}-${m[3]}`;
+    const net = (parseNum(c[iPnl]) || 0) - (iFees >= 0 ? Math.abs(parseNum(c[iFees]) || 0) : 0) - (iCom >= 0 ? Math.abs(parseNum(c[iCom]) || 0) : 0);
+    by.set(iso, (by.get(iso) || 0) + net); }
+  return [...by].sort((a, b) => a[0].localeCompare(b[0])).map(([date, pnl]) => ({date, pnl: Math.round(pnl * 100) / 100}));
+}
+async function importFile(file){
+  try { const days = parseCSV(await file.text()); if (!days.length) throw new Error("leer");
+    S.days = days; S.example = false; render(); $("#drop").querySelector("span").textContent = `${days.length} Handelstage aus „${file.name}“ geladen.`; }
+  catch { $("#drop").querySelector("span").textContent = "Die Datei konnte ich nicht lesen. Lade den Trade-Export deiner Plattform als CSV, zum Beispiel aus TopstepX oder Tradovate (mit Datum und PnL je Trade)."; }
+}
+
+/* Ereignisse */
+document.addEventListener("click", e => {
+  const sb = e.target.closest(".seg button");
+  if (sb){ const id = sb.parentElement.id; if (id === "seg-firm"){ S.firm = sb.dataset.v; S.paid = false; S.startBal = ""; } if (id === "seg-type") S.type = sb.dataset.v; if (id === "seg-size") S.size = +sb.dataset.v; if (id === "seg-path") S.path = sb.dataset.v; render(false); return; }
+  const del = e.target.closest("[data-del]"); if (del){ S.days.splice(+del.dataset.del, 1); render(); return; }
+});
+$("#add").addEventListener("click", () => { const last = S.days[S.days.length - 1]; let d = todayISO(); if (last && last.date >= d){ const n = new Date(last.date); n.setDate(n.getDate() + 1); d = n.toISOString().slice(0, 10); } S.days.push({date: d, pnl: NaN}); render(); const n = document.getElementById("p-" + (S.days.length - 1)); if (n) n.focus(); });
+$("#demo").addEventListener("click", () => { loadDemo(); render(); });
+$("#clear").addEventListener("click", () => { S.days = [{date: todayISO(), pnl: NaN}]; S.example = false; render(); const n = document.getElementById("p-0"); if (n) n.focus(); });
+$("#rows").addEventListener("input", e => { const t = e.target; if (!t.dataset.k) return; const d = S.days[+t.dataset.i]; if (!d) return; if (t.dataset.k === "date") d.date = t.value; else d.pnl = parseNum(t.value); S.example = false; render(false); });
+$("#paid").addEventListener("change", e => { S.paid = e.target.checked; render(false); });
+$("#dll").addEventListener("change", e => { S.dll = e.target.checked; render(false); });
+$("#startbal").addEventListener("input", e => { S.startBal = e.target.value; render(false); });
+$("#pcount").addEventListener("change", e => { S.pcount = +e.target.value; render(false); });
+$("#csv").addEventListener("change", e => { const f = e.target.files[0]; if (f) importFile(f); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) importFile(f); });
+$("#wform").addEventListener("submit", async e => {
+  e.preventDefault(); const mail = $("#wmail").value.trim(); const msg = $("#wmsg");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ msg.textContent = "Bitte gib eine gültige E-Mail-Adresse ein."; return; }
+  if (!WAITLIST_ENDPOINT){ msg.textContent = "Die Warteliste öffnet in Kürze. Schau bald wieder vorbei."; return; }
+  try { const r = await fetch(WAITLIST_ENDPOINT, {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(new FormData(e.target)).toString()}); if (!r.ok) throw 0;
+    msg.textContent = "Danke! Du stehst auf der Liste und hörst von uns, sobald das Journal startet."; $("#wmail").value = ""; }
+  catch { msg.textContent = "Das hat nicht geklappt. Versuch es bitte später noch einmal."; }
+});
+let rz = 0; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => drawChart(compute(S)), 120); });
+
+load(); render();
+</script>
+
+<script data-goatcounter="https://aley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

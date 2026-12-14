@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Apex Auszahlungsregeln 2026 einfach erklärt | Payout-Kompass</title>
+<meta name="description" content="Wann zahlt Apex aus und wie viel? 5 Tage mit Mindestgewinn, 50-%-Regel, Safety Net und die Obergrenzen für alle 6 Auszahlungen. Auf Deutsch erklärt, mit Rechenbeispiel. Stand Oktober 2026.">
+<link rel="canonical" href="https://payout-kompass.de/apex-auszahlungsregeln">
+<meta property="og:title" content="Apex Auszahlungsregeln 2026 einfach erklärt">
+<meta property="og:description" content="5 Tage mit Mindestgewinn, 50-%-Regel, Safety Net und 6 Auszahlungen mit Obergrenzen: so zahlt Apex aus.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://payout-kompass.de/apex-auszahlungsregeln">
+<style>
+:root{
+  --bg:#F3F5F4; --paper:#FFFFFF; --sunk:#E7ECEA; --line:#D3DBD8; --ink:#11201C; --muted:#4F5F5A; --faint:#81908B;
+  --accent:#0E7A63; --accent-ink:#0A5A49; --accent-soft:#D5EDE6; --warn:#B26B00; --warn-soft:#F7E8CC;
+  --f-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-top:28px}
+a{color:var(--accent-ink)}
+.back{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.15;margin:14px 0 8px}
+.meta{color:var(--faint);font-size:14px;margin-bottom:22px}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin:44px 0 10px;line-height:1.25}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+p,li{margin:0 0 12px}
+.lead{font-size:18.5px;color:var(--muted)}
+.box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:20px 0}
+.box.warn{background:var(--warn-soft)}
+.box.warn strong{color:var(--warn)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.table-wrap{overflow-x:auto;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+tr:last-child td{border-bottom:0}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-body);font-weight:600}
+th{background:var(--sunk);font-weight:600}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.calc p{margin:4px 0}
+.calc .result{font-weight:700;color:var(--accent-ink);margin-top:10px}
+.cta{background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;margin:40px 0;text-align:center}
+.cta p{margin:0 0 16px;opacity:.9}
+.cta a{display:inline-block;background:var(--accent);color:#04130F;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px}
+.cta a.ghost{background:transparent;color:var(--paper);border:1px solid currentColor}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{color:var(--faint);font-size:12.5px;padding-top:18px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:40px;display:grid;gap:6px}
+footer a{color:inherit}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Behalte ich bei Apex wirklich 100 %?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Genehmigte Auszahlungen werden zu 100 % ausgezahlt. Die Grenze liegt woanders: höchstens sechs Auszahlungen pro Konto mit festen Obergrenzen, beim 50K-Konto insgesamt 13.000 $."}}, {"@type": "Question", "name": "Wie schnell kann ich bei Apex die erste Auszahlung bekommen?", "acceptedAnswer": {"@type": "Answer", "text": "Frühestens nach fünf Handelstagen mit Mindestgewinn (250 $ beim 50K-Konto). Gleichzeitig muss der Kontostand mindestens 500 $ über dem Safety Net liegen und kein Tag darf 50 % des Gewinns erreichen."}}, {"@type": "Question", "name": "Was ist das Safety Net bei Apex?", "acceptedAnswer": {"@type": "Answer", "text": "Startkapital plus maximaler Verlust plus 100 $, beim 50K-Konto also 52.100 $. Nur Gewinn darüber kann ausgezahlt werden."}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Payout-Kompass">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://payout-kompass.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payout-Kompass: Wann kannst du auszahlen? Rechner und Ratgeber für Prop-Trader">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header>
+  <a class="back" href="/">← Zum Payout-Kompass Rechner</a>
+</header>
+
+<main>
+<article>
+  <div class="eyebrow">Ratgeber</div>
+  <h1>Apex Auszahlungsregeln 2026 einfach erklärt</h1>
+  <div class="meta">Stand: Oktober 2026 · Lesezeit ca. 6 Minuten · gilt für EOD-Konten</div>
+
+  <p class="lead">Apex wirbt mit 100 % Gewinnbeteiligung. Das stimmt, aber nur innerhalb klarer Grenzen: Mindestgewinn pro Tag, 50-%-Regel, ein Sicherheitspolster und feste Obergrenzen für jede Auszahlung. Hier steht, wie das zusammenspielt und wie viel du wirklich herausholen kannst.</p>
+
+  <div class="box">
+    <strong>Das Wichtigste in Kürze</strong>
+    <ul>
+      <li>Auszahlen kannst du nur aus dem Performance Account (PA), nicht aus der Prüfung.</li>
+      <li>Du brauchst <strong>5 Handelstage mit Mindestgewinn</strong>, beim 50K-Konto je 250 $.</li>
+      <li>Kein einzelner Tag darf <strong>50 % oder mehr</strong> des Gewinns seit der letzten Auszahlung ausmachen.</li>
+      <li>Auszahlbar ist nur, was über dem <strong>Safety Net</strong> liegt, beim 50K-Konto über 52.100 $.</li>
+      <li>Pro Konto gibt es <strong>höchstens 6 Auszahlungen</strong> mit festen Obergrenzen. Danach wird das Konto geschlossen.</li>
+      <li>Du behältst <strong>100 %</strong> jeder genehmigten Auszahlung.</li>
+    </ul>
+  </div>
+
+  <h2>Erst die Prüfung: Was du bestehen musst</h2>
+  <p>Bei den EOD-Konten zieht die Verlustgrenze einmal am Tag mit, nämlich zum Handelsschluss um 16:59 Uhr New Yorker Zeit. Während des Tages bleibt sie stehen, du darfst sie aber nie berühren. Eine Konsistenzregel und Mindesttage gibt es in der Prüfung nicht. Du kannst theoretisch an einem Tag bestehen.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kontogröße</th><th>Gewinnziel</th><th>Max. Verlust</th><th>Tageslimit</th></tr></thead>
+    <tbody>
+      <tr><td>50K</td><td>3.000 $</td><td>2.000 $</td><td>1.000 $</td></tr>
+      <tr><td>100K</td><td>6.000 $</td><td>3.000 $</td><td>1.500 $</td></tr>
+      <tr><td>150K</td><td>9.000 $</td><td>4.000 $</td><td>2.000 $</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Prüfung läuft 30 Tage. Nach dem Bestehen hast du 7 Tage Zeit, das Performance Account zu aktivieren. Das Tageslimit beendet nur den Handelstag, es lässt die Prüfung nicht scheitern.</p>
+
+  <h2>Die vier Bedingungen für eine Auszahlung</h2>
+
+  <h3>1. Fünf Tage mit Mindestgewinn</h3>
+  <p>Du brauchst fünf Handelstage, an denen du jeweils mindestens einen bestimmten Netto-Gewinn machst. Die Tage müssen nicht hintereinander liegen, und es gibt keine Frist.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Kontogröße</th><th>Gewinn pro Tag</th><th>Safety Net</th><th>Kontostand für Antrag</th></tr></thead>
+    <tbody>
+      <tr><td>50K</td><td>250 $</td><td>52.100 $</td><td>52.600 $</td></tr>
+      <tr><td>100K</td><td>300 $</td><td>103.100 $</td><td>103.600 $</td></tr>
+      <tr><td>150K</td><td>350 $</td><td>154.100 $</td><td>154.600 $</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2. Die 50-%-Regel</h3>
+  <p>Kein einzelner Gewinntag darf 50 % oder mehr des Gewinns seit deiner letzten Auszahlung ausmachen. Verstößt du dagegen, verlierst du nicht das Konto. Der Auszahlungsknopf bleibt nur gesperrt, bis du durch weitere Gewinne wieder unter 50 % liegst.</p>
+  <div class="calc">
+    <p><strong>Beispiel</strong></p>
+    <p>Gewinn seit der letzten Auszahlung: 2.000 $, davon ein Tag mit 1.200 $</p>
+    <p>1.200 $ sind 60 % von 2.000 $, also zu viel.</p>
+    <p class="result">Du brauchst mehr als 2.400 $ Gesamtgewinn, ohne einen neuen besten Tag. Erst dann liegt der große Tag unter 50 %.</p>
+  </div>
+
+  <h3>3. Das Safety Net</h3>
+  <p>Das Safety Net ist Startkapital plus maximaler Verlust plus 100 $. Unter diesem Wert darf nichts ausgezahlt werden, nur der Teil darüber zählt. Weil jede Auszahlung mindestens 500 $ betragen muss, brauchst du beim 50K-Konto mindestens 52.600 $ Kontostand.</p>
+
+  <h3>4. Die Obergrenze je Auszahlung</h3>
+  <p>Jedes Performance Account bekommt höchstens sechs Auszahlungen. Für jede gibt es eine feste Obergrenze, egal wie viel Gewinn auf dem Konto steht:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Auszahlung</th><th>50K</th><th>100K</th><th>150K</th></tr></thead>
+    <tbody>
+      <tr><td>1.</td><td>1.500 $</td><td>2.000 $</td><td>2.500 $</td></tr>
+      <tr><td>2.</td><td>1.500 $</td><td>2.500 $</td><td>3.000 $</td></tr>
+      <tr><td>3.</td><td>2.000 $</td><td>2.500 $</td><td>3.000 $</td></tr>
+      <tr><td>4.</td><td>2.500 $</td><td>3.000 $</td><td>3.000 $</td></tr>
+      <tr><td>5.</td><td>2.500 $</td><td>4.000 $</td><td>4.000 $</td></tr>
+      <tr><td>6.</td><td>3.000 $</td><td>4.000 $</td><td>5.000 $</td></tr>
+      <tr><td><strong>Summe</strong></td><td><strong>13.000 $</strong></td><td><strong>18.000 $</strong></td><td><strong>20.500 $</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Nach der sechsten Auszahlung wird das Konto geschlossen. Wer weiter handeln will, muss erneut eine Prüfung bestehen.</p>
+
+  <h2>Rechenbeispiel: Deine erste Auszahlung</h2>
+  <p>50K-Performance-Account, du hast sieben Tage gehandelt:</p>
+  <div class="calc">
+    <p>Tage: 300 $, 300 $, 300 $, 300 $, 300 $, 600 $, 800 $</p>
+    <p>Kontostand: 50.000 $ + 2.900 $ = <strong>52.900 $</strong></p>
+    <p>Tage mit 250 $ und mehr: 7, nötig sind 5 ✓</p>
+    <p>Bester Tag: 800 $ von 2.900 $ = 27,6 %, also unter 50 % ✓</p>
+    <p>Über dem Safety Net: 52.900 $ − 52.100 $ = 800 $ (Obergrenze 1.500 $) ✓</p>
+    <p class="result">Du kannst 800 $ beantragen und bekommst alles davon.</p>
+  </div>
+  <p>Wichtig: Danach steht dein Konto wieder bei 52.100 $, also genau auf dem Safety Net. Die Verlustgrenze liegt fest bei 50.100 $. Dein Puffer beträgt damit wieder 2.000 $.</p>
+
+  <h2>Was mit der Verlustgrenze im Performance Account passiert</h2>
+  <p>Im Performance Account zieht die Grenze zum Tagesende mit, bis sie bei <strong>Startkapital plus 100 $</strong> angekommen ist, beim 50K-Konto also bei 50.100 $. Das passiert, sobald dein höchster Tagesschlussstand 52.100 $ erreicht. Ab dann bleibt sie für immer dort stehen.</p>
+  <p>Anders als bei Topstep sinkt dein Puffer durch eine Auszahlung also nicht unter den ursprünglichen Abstand. Du zahlst nur aus, was über dem Safety Net liegt, und behältst die vollen 2.000 $ Polster.</p>
+
+  <h2>Regeln, die man leicht übersieht</h2>
+  <ul>
+    <li><strong>Inaktivität:</strong> Im Performance Account musst du laut Apex-Hilfe in jedem 30-Tage-Zeitraum mindestens zwei Tage mit je 50 $ Gewinn haben. Sonst kann das Konto dauerhaft geschlossen werden.</li>
+    <li><strong>Tageslimit im PA:</strong> Es gilt auch im Performance Account und steigt in Stufen mit deinem Gewinn.</li>
+    <li><strong>Keine Positionen über den Handelsschluss:</strong> Offene Trades zum Tagesende sind nicht erlaubt.</li>
+    <li><strong>Kein Hedging:</strong> Gegenläufige Positionen über mehrere Konten, auch in ähnlichen Märkten wie NQ und ES, führen zur Schließung.</li>
+    <li><strong>Intraday-Konten rechnen anders:</strong> Dort zieht die Grenze in Echtzeit mit offenen Gewinnen nach, der Mindestgewinn pro Tag ist etwas niedriger und die Obergrenzen sind leicht anders. Dieser Ratgeber gilt für die EOD-Konten.</li>
+  </ul>
+
+  <section class="cta">
+    <p><strong>Rechne dein Apex-Konto durch.</strong><br>Der Payout-Kompass prüft alle vier Bedingungen und zeigt dir, wie viel du bei welcher Auszahlung beantragen kannst.</p>
+    <a href="/">Zum kostenlosen Rechner</a>
+    <a class="ghost" href="/vergleich">Apex mit anderen Firmen vergleichen</a>
+  </section>
+
+  <h2>Häufige Fragen</h2>
+  <details><summary>Behalte ich bei Apex wirklich 100 %?</summary><p>Ja. Genehmigte Auszahlungen werden zu 100 % ausgezahlt. Die Grenze liegt woanders: höchstens sechs Auszahlungen pro Konto mit festen Obergrenzen, beim 50K-Konto insgesamt 13.000 $.</p></details>
+  <details><summary>Wie schnell kann ich die erste Auszahlung bekommen?</summary><p>Frühestens nach fünf Handelstagen mit Mindestgewinn. Gleichzeitig muss dein Kontostand mindestens 500 $ über dem Safety Net liegen und die 50-%-Regel erfüllt sein.</p></details>
+  <details><summary>Was passiert, wenn ich gegen die 50-%-Regel verstoße?</summary><p>Nichts Schlimmes. Das Konto bleibt bestehen, du kannst nur noch nicht auszahlen. Sobald weitere Gewinne den großen Tag unter 50 % drücken, ist der Antrag wieder möglich.</p></details>
+  <details><summary>Zählen die fünf Tage nach jeder Auszahlung neu?</summary><p>Die 50-%-Regel bezieht sich ausdrücklich auf den Gewinn seit der letzten Auszahlung. Rechne auch bei den fünf Tagen damit, dass du sie für jede Auszahlung neu sammeln musst.</p></details>
+</article>
+</main>
+
+<footer>
+  <span>Alle Angaben ohne Gewähr, Stand Oktober 2026, aus der offiziellen Apex-Hilfe: <a href="https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/" rel="nofollow noopener" target="_blank">EOD Payouts</a>, <a href="https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/" rel="nofollow noopener" target="_blank">EOD Evaluations</a>, <a href="https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/" rel="nofollow noopener" target="_blank">EOD Drawdown</a>. Maßgeblich ist immer dein Apex-Dashboard.</span>
+  <span>Unabhängiges Angebot. Nicht mit Apex Trader Funding verbunden oder von Apex geprüft. „Apex Trader Funding“ ist eine Marke ihres Inhabers. Keine Anlage- oder Steuerberatung.</span>
+  <span><a href="/vergleich">Prop Firm Vergleich</a> · <a href="/topstep-auszahlungsregeln">Topstep Auszahlungsregeln</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+</footer>
+
+<script data-goatcounter="https://aley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
