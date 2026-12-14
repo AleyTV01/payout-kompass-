@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex, MyFundedFutures und FTMO Futures</title>
-<meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex, MyFundedFutures und FTMO Futures: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
+<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex, MyFundedFutures, FTMO und FundedNext Futures</title>
+<meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex, MyFundedFutures, FTMO Futures und FundedNext Futures: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
 <meta property="og:title" content="Payout-Kompass für Prop-Trader">
-<meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex, MyFundedFutures oder FTMO Futures auf einen Blick.">
+<meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex, MyFundedFutures, FTMO Futures oder FundedNext Futures auf einen Blick.">
 <meta name="robots" content="index,follow">
 <style>[hidden]{display:none!important}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -150,18 +150,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Für Trader bei Topstep, Apex, MyFundedFutures und FTMO Futures</div>
+    <div class="eyebrow">Für Trader bei Topstep, Apex, MyFundedFutures, FTMO und FundedNext Futures</div>
     <h1>Payout-Kompass</h1>
     <p>Trag deine Tagesergebnisse ein oder lade den Trade-Export. Du siehst sofort, wie viel Puffer du bis zur Verlustgrenze hast, wie viele Gewinntage noch fehlen und wie viel du auszahlen kannst.</p>
-    <div class="facts"><span class="fact">Topstep · Apex · MyFundedFutures · FTMO Futures</span><span class="fact">Prüfung und Funded-Konto</span><span class="fact">50K · 100K · 150K</span><span class="fact">Regeln Stand Oktober 2026</span><span class="fact">Deine Daten bleiben in deinem Browser</span></div>
+    <div class="facts"><span class="fact">Topstep · Apex · MyFundedFutures · FTMO · FundedNext</span><span class="fact">Prüfung und Funded-Konto</span><span class="fact">25K bis 150K</span><span class="fact">Regeln Stand Dezember 2026</span><span class="fact">Deine Daten bleiben in deinem Browser</span></div>
   </header>
 
   <section class="tool" aria-label="Rechner">
     <div class="panel" id="eingabe">
       <h2>Dein Konto</h2>
-      <div class="fld"><span class="lbl">Firma</span><div class="seg" id="seg-firm"><button data-v="topstep">Topstep</button><button data-v="apex">Apex</button><button data-v="mffu">MyFundedFutures</button><button data-v="ftmo">FTMO Futures</button></div></div>
+      <div class="fld"><span class="lbl">Firma</span><div class="seg" id="seg-firm"><button data-v="topstep">Topstep</button><button data-v="apex">Apex</button><button data-v="mffu">MyFundedFutures</button><button data-v="ftmo">FTMO Futures</button><button data-v="fnf">FundedNext Futures</button></div></div>
       <div class="fld"><span class="lbl">Kontoart</span><div class="seg" id="seg-type"><button data-v="xfa">Express Funded (XFA)</button><button data-v="combine">Trading Combine</button></div></div>
-      <div class="fld"><span class="lbl">Größe</span><div class="seg" id="seg-size"><button data-v="50">50K</button><button data-v="100">100K</button><button data-v="150">150K</button></div></div>
+      <div class="fld"><span class="lbl">Größe</span><div class="seg" id="seg-size"><button data-v="25">25K</button><button data-v="50">50K</button><button data-v="100">100K</button><button data-v="150">150K</button></div></div>
       <div class="fld" id="f-plan" hidden><span class="lbl">Plan</span><div class="seg" id="seg-plan"><button data-v="growth">Growth</button><button data-v="pro">Pro</button></div></div>
       <div class="fld" id="f-path"><span class="lbl">Auszahlungsweg</span><div class="seg" id="seg-path"><button data-v="std">Standard</button><button data-v="cons">Konsistenz</button></div></div>
       <label class="check" id="f-paid"><input type="checkbox" id="paid"><span id="paid-t">Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.</span></label>
@@ -231,6 +231,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
       <details><summary>Wie rechnet Apex?</summary><p>Der Rechner nutzt die EOD-Konten von Apex. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) bei 2.000 $, 3.000 $ oder 4.000 $ Verlustgrenze, die zum Tagesende nachzieht. Es gibt ein Tageslimit, aber keine Konsistenzregel. Im Performance-Konto stoppt die Grenze bei Startkapital plus 100 $. Für eine Auszahlung brauchst du 5 Tage mit mindestens 250 $ (50K), 300 $ (100K) oder 350 $ (150K) Gewinn, und kein Tag darf 50 % des Gewinns seit der letzten Auszahlung erreichen. Auszahlbar ist nur, was über Startkapital plus Verlustgrenze plus 100 $ liegt, mit festen Obergrenzen je Auszahlung und höchstens 6 Auszahlungen. Du behältst 100 %. Ausführlich: <a href="apex-auszahlungsregeln">Apex Auszahlungsregeln erklärt</a>.</p></details>
       <details><summary>Wie rechnet MyFundedFutures?</summary><p>Der Rechner nutzt den Rapid-Plan. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) in mindestens 2 Tagen, dein bester Tag darf höchstens 50 % des Gewinns ausmachen. Im Funded-Konto gibt es keine Konsistenzregel. Sobald dein Kontostand über dem Puffer von 2.100 $ (50K), 3.100 $ (100K) oder 4.600 $ (150K) liegt, kannst du täglich alles darüber auszahlen, mindestens 500 $. Du behältst 90 %. Wichtig: Im Funded-Konto zieht die Grenze in Echtzeit nach, bis sie bei +100 $ stehen bleibt. Ausführlich: <a href="myfundedfutures-auszahlungsregeln">MyFundedFutures Auszahlungsregeln erklärt</a>.</p></details>
       <details><summary>Wie rechnet FTMO Futures?</summary><p>Wähle Growth oder Pro. In der Evaluation brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K). Die Verlustgrenze zieht zum Tagesende nach und bleibt beim Startkapital stehen. Dein bester Tag darf bei Growth höchstens 40 %, bei Pro höchstens 50 % des Gewinns ausmachen, und Pro hat ein festes Tageslimit. Im Sim-Funded-Konto brauchst du pro Zyklus 4 Tage (Growth) oder 5 Tage (Pro) mit einem Mindestgewinn je Tag. Auszahlbar sind bei Growth 50 %, bei Pro bis zu 100 % des Gewinns über dem Startkapital, bis zur Obergrenze je Kontogröße. Du behältst 90 %. Ausführlich: <a href="ftmo-futures-auszahlungsregeln">FTMO Futures Auszahlungsregeln erklärt</a>.</p></details>
+      <details><summary>Wie rechnet FundedNext Futures?</summary><p>Wähle Flex, Rapid Pro, Rapid Daily oder Direct. Die Verlustgrenze zieht zum Tagesende nach und bleibt 100 $ über dem Startkapital stehen, nach der ersten Auszahlung liegt sie fest dort. Flex braucht pro Auszahlung 5 Tage mit 200 $ (150K: 250 $) und zahlt bis zu 50 % des Gewinns aus. Rapid Pro verlangt, dass dein bester Tag höchstens 40 % des Gewinns ist. Bei Rapid Daily und Direct muss dein Kontostand über dem Puffer liegen, bei Direct darf der beste Tag höchstens 20 % des Gewinns im Zyklus sein. Jede Auszahlung ist gedeckelt, mindestens 250 $, und nach 5 Auszahlungen endet das Konto. Du behältst 95 % (Flex) oder 90 %. Ausführlich: <a href="fundednext-futures-auszahlungsregeln">FundedNext Futures Auszahlungsregeln erklärt</a>.</p></details>
     </div>
     <p style="margin:0">Alle Auszahlungsregeln ausführlich mit Rechenbeispielen: <a href="topstep-auszahlungsregeln">Topstep Auszahlungsregeln 2026 einfach erklärt</a></p>
     <p style="margin:0">Noch unentschlossen, welche Firma? Der <a href="vergleich">Prop Firm Vergleich 2026</a> stellt Topstep, Apex, FTMO und sieben weitere nebeneinander.</p>
@@ -251,7 +252,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
   <footer>
     <span>Unabhängiges Werkzeug. Nicht mit Topstep, Apex oder MyFundedFutures verbunden oder von ihnen geprüft. Alle Namen sind Marken ihrer Inhaber.</span>
     <span>Regeln laut den offiziellen Hilfeseiten der Firmen, Stand Oktober 2026, ohne Gewähr. Maßgeblich ist immer das Dashboard deiner Firma. Keine Anlageberatung.</span>
-    <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="myfundedfutures-auszahlungsregeln">Ratgeber: MyFundedFutures Auszahlungsregeln</a> · <a href="ftmo-futures-auszahlungsregeln">Ratgeber: FTMO Futures Auszahlungsregeln</a> · <a href="fundednext-futures-auszahlungsregeln">FundedNext Futures Auszahlungsregeln</a> · <a href="prop-trading-steuern">Ratgeber: Prop Trading Steuern</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+    <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="myfundedfutures-auszahlungsregeln">Ratgeber: MyFundedFutures Auszahlungsregeln</a> · <a href="ftmo-futures-auszahlungsregeln">Ratgeber: FTMO Futures Auszahlungsregeln</a> · <a href="fundednext-futures-auszahlungsregeln">Ratgeber: FundedNext Futures Auszahlungsregeln</a> · <a href="prop-trading-steuern">Ratgeber: Prop Trading Steuern</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
   </footer>
 </div>
 
@@ -280,8 +281,29 @@ const FIRMS = {
     pro: {
       50:  {mll:3000, target:3000, cons:0.5, dll:1000, evalDll:true, minDay:200, days:5, wd:1, cap:5000},
       100: {mll:4500, target:6000, cons:0.5, dll:1500, evalDll:true, minDay:300, days:5, wd:1, cap:6000},
-      150: {mll:6000, target:9000, cons:0.5, dll:2000, evalDll:true, minDay:500, days:5, wd:1, cap:8000}}}}
+      150: {mll:6000, target:9000, cons:0.5, dll:2000, evalDll:true, minDay:500, days:5, wd:1, cap:8000}}}, planNames: {growth: "Growth", pro: "Pro"}},
+  /* FundedNext Futures (fundednext.com/general-rules/futures, helpfutures.fundednext.com, Stand Dezember 2026). Verlustgrenze zum Tagesende, bleibt bei Start + 100 $ stehen. caps = max. Auszahlung 1.–3. / 4.–5. */
+  fnf: {name: "FundedNext Futures", eval: "Challenge", funded: "FundedNext-Konto", split: 0.9, minPayout: 250, planNames: {flex: "Flex", rpro: "Rapid Pro", rdaily: "Rapid Daily", direct: "Direct"}, plans: {
+    flex: {
+      50:  {mll:1500, target:2500, minDay:200, cap:1500},
+      100: {mll:2500, target:5000, minDay:200, cap:2500},
+      150: {mll:4000, target:8000, minDay:250, cap:4000}},
+    rpro: {
+      25:  {mll:1000, target:1500, dll:500,  caps:[600, 850]},
+      50:  {mll:2000, target:3000, dll:1000, caps:[1000, 1250]},
+      100: {mll:2500, target:5000, dll:1250, caps:[2000, 2500]}},
+    rdaily: {
+      25:  {mll:1000, target:1500, dll:500,  buffer:26100,  caps:[600, 850]},
+      50:  {mll:2000, target:3000, dll:1000, buffer:52100,  caps:[1000, 1250]},
+      100: {mll:2500, target:5000, dll:1250, buffer:102600, caps:[2000, 2500]}},
+    direct: {
+      50:  {mll:2000, dll:1000, buffer:52100, cap:1200, noEval:true}}}}
 };
+/* Gültigen Plan, Größe und Kontoart erzwingen */
+function planKey(F, p){ return F.plans ? (F.plans[p] ? p : Object.keys(F.plans)[0]) : null; }
+function sizesOf(F, p){ return Object.keys(F.plans ? F.plans[planKey(F, p)] : F.sizes).map(Number); }
+function norm(){ const F = FIRMS[S.firm]; if (F.plans) S.plan = planKey(F, S.plan); const z = sizesOf(F, S.plan); if (!z.includes(S.size)) S.size = z.includes(50) ? 50 : z[0];
+  if (F.plans && F.plans[S.plan][S.size].noEval) S.type = "xfa"; }
 const WIN_DAY = 150;
 const WAITLIST_ENDPOINT = "/"; // Netlify Forms (Formular "warteliste")
 
@@ -297,7 +319,7 @@ const dLabel = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso |
 const LS = "payout-kompass.v1";
 let S = {firm: "topstep", type: "xfa", size: 50, path: "std", plan: "growth", paid: false, startBal: "", pcount: 1, dll: false, days: [], example: false};
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
-function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; if (S.plan !== "pro") S.plan = "growth"; }
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; norm(); }
 function loadDemo(){
   const base = new Date(); const out = []; let k = 0;
   const vals = [-420, 310, 185, -260, 690, 95, 240, -150, 420];
@@ -316,7 +338,7 @@ const ok = (c, t) => ({ok: !!c, t});
 
 /* Rechnung (reine Funktion). Liefert Zahlen plus eine Ansicht für die Zielkarte. */
 function compute(st){
-  const F = FIRMS[st.firm], R = F.plans ? F.plans[st.plan === "pro" ? "pro" : "growth"][st.size] : F.sizes[st.size];
+  const F = FIRMS[st.firm], pk = planKey(F, st.plan), R = F.plans ? F.plans[pk][st.size] : F.sizes[st.size];
   const days = st.days.filter(d => isFinite(d.pnl)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const best = days.reduce((m, d) => Math.max(m, d.pnl), 0);
   const res = {F, R, days, best, dd: R.mll};
@@ -325,10 +347,10 @@ function compute(st){
 
   if (evalMode){
     const start = st.size * 1000;
-    const lock = st.firm === "apex" ? Infinity : st.firm === "mffu" ? start + 100 : start;
+    const lock = st.firm === "apex" ? Infinity : st.firm === "mffu" || st.firm === "fnf" ? start + 100 : start;
     const w = walk(days, start, start - R.mll, R.mll, lock);
     const profit = w.bal - start;
-    const consMax = st.firm === "topstep" ? 0.55 : st.firm === "mffu" ? 0.5 : st.firm === "ftmo" ? R.cons : null;
+    const consMax = st.firm === "topstep" ? 0.55 : st.firm === "mffu" ? 0.5 : st.firm === "ftmo" ? R.cons : st.firm === "fnf" && pk === "flex" ? 0.4 : null;
     const target = consMax ? Math.max(R.target, best / consMax) : R.target;
     const minDays = st.firm === "topstep" ? 2 : st.firm === "mffu" ? 2 : 0;
     Object.assign(res, w, {start, mll0: start - R.mll, profit, target, remaining: Math.max(0, target - profit), buffer: w.bal - w.mll});
@@ -424,6 +446,50 @@ function compute(st){
     V.amountH = `Davon bekommst du 90 %: ${usd(amount * F.split)}. Höchstens ${pro ? "100" : "50"} % des Gewinns über dem Startkapital, Obergrenze ${usd(R.cap)} pro Auszahlung. Ein neuer Zyklus beginnt nach jeder Auszahlung.`;
     V.extraL = `Tage ab ${R.minDay} $`; V.extra = String(qual);
   }
+  else if (st.firm === "fnf"){ /* FundedNext Futures, FundedNext-Konto */
+    const init = st.size * 1000, lockLvl = init + 100, name = F.planNames[pk];
+    const split = pk === "flex" ? 0.95 : F.split;
+    const start = st.paid ? (parseNum(st.startBal) || (R.buffer ? R.buffer + 500 : init + 1000)) : init;
+    const mll0 = st.paid ? lockLvl : init - R.mll;
+    const w = walk(days, start, mll0, st.paid ? 0 : R.mll, lockLvl);
+    const profit = w.bal - start;
+    const n = st.paid ? Math.min(6, (+st.pcount || 1) + 1) : 1, done = n > 5;
+    const consPct = profit > 0 ? best / profit : null;
+    const minCycle = pk === "direct" ? 800 : 500;
+    let conds = [], amount = 0, consMax = null, qual = 0;
+    if (pk === "flex"){
+      qual = days.filter(d => d.pnl >= R.minDay).length;
+      amount = Math.min(Math.max(0, w.bal - init) * 0.5, R.cap);
+      conds.push(ok(qual >= 5, `5 Tage mit mindestens ${usd(R.minDay)} Gewinn: ${Math.min(qual, 5)} von 5`));
+    } else {
+      const cap = R.caps ? R.caps[n <= 3 ? 0 : 1] : R.cap;
+      if (pk === "rpro"){ consMax = 0.4; amount = Math.min(cap, Math.max(0, w.bal - lockLvl)); }
+      else { amount = Math.min(cap, Math.max(0, w.bal - R.buffer));
+        conds.push(ok(w.bal >= R.buffer, `Kontostand zum Tagesende über dem Puffer von ${usd(R.buffer)}: aktuell ${usd2(w.bal)}`)); }
+      if (pk === "direct") consMax = 0.2;
+      if (consMax) conds.push(ok(consPct != null && consPct <= consMax, consPct == null ? `Bester Tag höchstens ${consMax * 100} % des Gewinns: noch kein Gewinn` : `Bester Tag ${pct(consPct)} des Gewinns (höchstens ${consMax * 100} %)`));
+    }
+    conds.push(ok(profit >= minCycle, `Mindestens ${usd(minCycle)} Gewinn ${st.paid ? "seit der letzten Auszahlung" : "im Zyklus"}: ${usd2(profit)}`));
+    if (done) conds.push(ok(false, "Nach 5 Auszahlungen ist das FundedNext-Konto beendet."));
+    const eligible = conds.every(c => c.ok) && !w.breach && amount >= F.minPayout;
+    Object.assign(res, w, {start, mll0, profit, eligible, amount, buffer: w.bal - w.mll});
+    V.title = done ? "Alle 5 Auszahlungen genutzt" : `${name}: Auszahlung Nr. ${n} von 5`;
+    V.steps = pk === "flex" ? {n: 5, html: Array.from({length: 5}, (_, i) => `<i class="${qual > i ? "on" : ""}">${i+1}</i>`).join("")}
+                            : {n: 5, html: Array.from({length: 5}, (_, i) => `<i class="${i < n - 1 ? "on" : ""}">${i+1}.</i>`).join("")};
+    V.lines = conds.slice();
+    if (consMax && consPct != null && consPct > consMax) V.lines.push(ok(false, `Dafür fehlen noch etwa ${usd(best / consMax - profit)} Gewinn, ohne einen neuen besten Tag.`));
+    if (pk === "rpro") V.lines.push({info: true, t: "Zwischen zwei Auszahlungen müssen mindestens 3 Tage liegen."});
+    if (pk === "direct") V.lines.push({info: true, t: "Bei Direct zählt dein bester Tag seit Kontoeröffnung. Hattest du vor der letzten Auszahlung einen größeren Tag, gilt der."});
+    const after = w.bal - amount - lockLvl;
+    if (amount >= F.minPayout && after < R.mll * 0.5) V.lines.push({info: true, t: `Achtung: Nach dieser Auszahlung wären es nur noch ${usd(Math.max(0, after))} bis zur Verlustgrenze von ${usd(lockLvl)}. Lass lieber einen Teil stehen.`});
+    if (w.breach) V.lines.push(ok(false, `Die Verlustgrenze wurde am ${dLabel(w.breach)} berührt. Das Konto wäre geschlossen.`));
+    V.amountL = eligible ? "Beantragbar" : "Möglich, sobald alles grün ist";
+    V.amount = usd(amount < F.minPayout || done ? 0 : amount);
+    V.amountH = done ? "" : `Davon bekommst du ${Math.round(split * 100)} %: ${usd(amount * split)}. ` + (pk === "flex" ? `Höchstens 50 % des Gewinns, Obergrenze ${usd(R.cap)}.` : `Obergrenze bei dieser Auszahlung ${usd(R.caps ? R.caps[n <= 3 ? 0 : 1] : R.cap)}.`) + ` Mindestens ${usd(F.minPayout)}. Beantragen geht nur am Ende eines Tages, an dem du noch nicht gehandelt hast.`;
+    if (pk === "flex"){ V.extraL = `Tage ab ${R.minDay} $`; V.extra = String(qual); }
+    else if (R.buffer){ V.extraL = "Puffer"; V.extra = usd(R.buffer); }
+    else { V.extraL = "Bester Tag"; V.extra = consPct == null ? "–" : pct(consPct); }
+  }
   else { /* MyFundedFutures Rapid, Sim Funded */
     const lock = 100;
     const start = st.paid ? (parseNum(st.startBal) || R.buffer) : 0;
@@ -449,7 +515,7 @@ function compute(st){
   res.riskTrade = Math.max(0, Math.floor(res.buffer * 0.10 / 25) * 25);
   res.riskDay = Math.max(0, Math.floor(res.buffer * 0.25 / 25) * 25);
   res.mnq = Math.floor(res.riskTrade / (30 * 2)); res.mes = Math.floor(res.riskTrade / (10 * 5));
-  const dllOn = st.firm === "apex" || (st.firm === "topstep" && st.dll) || (st.firm === "ftmo" && (!evalMode || R.evalDll));
+  const dllOn = st.firm === "apex" || (st.firm === "topstep" && st.dll) || (st.firm === "ftmo" && (!evalMode || R.evalDll)) || (st.firm === "fnf" && (pk === "rdaily" || pk === "direct" || (pk === "rpro" && st.dll)));
   let dllAmt = R.dll; if (st.firm === "apex" && !evalMode){ const pr = res.bal - st.size * 1000; dllAmt = R.paDll.filter(([from]) => pr >= from).pop()[1]; }
   if (dllOn && dllAmt){ res.dll = dllAmt; res.dllHit = days.filter(d => d.pnl <= -dllAmt).map(d => d.date); }
   return res;
@@ -468,21 +534,28 @@ const PAID_TXT = {
   topstep: "Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest bei 0 $.",
   apex: "Ich hatte in diesem Performance-Konto schon eine Auszahlung. Die Grenze liegt dann fest 100 $ über dem Startkapital.",
   mffu: "Ich hatte in diesem Konto schon eine Auszahlung. Die Grenze liegt dann fest bei +100 $.",
-  ftmo: "Ich hatte in diesem Konto schon eine Auszahlung. Dann zählen nur die Tage seit dieser Auszahlung."
+  ftmo: "Ich hatte in diesem Konto schon eine Auszahlung. Dann zählen nur die Tage seit dieser Auszahlung.",
+  fnf: "Ich hatte in diesem Konto schon eine Auszahlung. Die Verlustgrenze liegt dann fest 100 $ über dem Startkapital."
 };
 function render(rows = true){
+  norm();
   const F = FIRMS[S.firm];
+  const segPlan = $("#seg-plan");
+  if (F.planNames && segPlan.dataset.firm !== S.firm){ segPlan.innerHTML = Object.entries(F.planNames).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join(""); segPlan.dataset.firm = S.firm; }
+  const sizes = sizesOf(F, S.plan);
+  document.querySelectorAll("#seg-size button").forEach(b => { b.hidden = !sizes.includes(+b.dataset.v); });
+  $("#seg-type").querySelector('[data-v="combine"]').hidden = !!(F.plans && F.plans[S.plan][S.size].noEval);
   setSeg("seg-firm", S.firm); setSeg("seg-type", S.type); setSeg("seg-size", S.size); setSeg("seg-path", S.path); setSeg("seg-plan", S.plan);
   $("#seg-type").querySelector('[data-v="xfa"]').textContent = F.funded;
   $("#seg-type").querySelector('[data-v="combine"]').textContent = F.eval;
   const funded = S.type === "xfa";
   $("#f-path").hidden = !(funded && S.firm === "topstep");
-  $("#f-plan").hidden = S.firm !== "ftmo";
+  $("#f-plan").hidden = !F.plans;
   $("#f-paid").hidden = !funded; $("#paid-t").textContent = PAID_TXT[S.firm]; $("#paid").checked = S.paid;
   $("#f-start").hidden = !(funded && S.paid); $("#startbal").value = S.startBal;
-  $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : S.firm === "ftmo" ? `z. B. ${(S.size * 1000 + 1000).toLocaleString("de-DE")}` : "z. B. 1500";
-  $("#f-pcount").hidden = !(funded && S.paid && S.firm === "apex"); $("#pcount").value = String(S.pcount || 1);
-  $("#f-dll").hidden = S.firm !== "topstep"; $("#dll").checked = S.dll;
+  $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : S.firm === "ftmo" ? `z. B. ${(S.size * 1000 + 1000).toLocaleString("de-DE")}` : S.firm === "fnf" ? `z. B. ${((F.plans[S.plan][S.size].buffer || S.size * 1000 + 500) + 500).toLocaleString("de-DE")}` : "z. B. 1500";
+  $("#f-pcount").hidden = !(funded && S.paid && (S.firm === "apex" || S.firm === "fnf")); $("#pcount").value = String(S.pcount || 1);
+  $("#f-dll").hidden = !(S.firm === "topstep" || (S.firm === "fnf" && S.plan === "rpro")); $("#dll").checked = S.dll;
   $("#example").hidden = !S.example;
   $("#days-hint").textContent = funded && S.paid ? "Nur die Tage seit der letzten Auszahlung." : "Alle Tage seit Kontostart.";
   $("#drop-t").textContent = `${F.name}-Export laden`;
