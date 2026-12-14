@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Prop Trading Steuern Deutschland 2026: Gewerbe, Abgeltungsteuer, Absetzen | Payout-Kompass</title>
+<meta name="description" content="Wie versteuerst du Auszahlungen von Topstep, Apex oder FTMO in Deutschland? Gewerbe oder sonstige Einkünfte, warum keine Abgeltungsteuer gilt, was du absetzen kannst und was du vor der ersten Auszahlung klären solltest.">
+<link rel="canonical" href="https://payout-kompass.de/prop-trading-steuern">
+<meta property="og:title" content="Prop Trading Steuern in Deutschland 2026">
+<meta property="og:description" content="Gewerbe oder § 22 EStG, Challenge-Gebühren absetzen, Umsatzsteuer bei Prop-Firmen im Ausland: der Überblick für Funded Trader in Deutschland.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://payout-kompass.de/prop-trading-steuern">
+<style>
+:root{
+  --bg:#F3F5F4; --paper:#FFFFFF; --sunk:#E7ECEA; --line:#D3DBD8; --ink:#11201C; --muted:#4F5F5A; --faint:#81908B;
+  --accent:#0E7A63; --accent-ink:#0A5A49; --accent-soft:#D5EDE6; --warn:#B26B00; --warn-soft:#F7E8CC;
+  --f-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-top:28px}
+a{color:var(--accent-ink)}
+.back{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.15;margin:14px 0 8px}
+.meta{color:var(--faint);font-size:14px;margin-bottom:22px}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin:44px 0 10px;line-height:1.25}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+p,li{margin:0 0 12px}
+.lead{font-size:18.5px;color:var(--muted)}
+.box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:20px 0}
+.box.warn{background:var(--warn-soft)}
+.box.warn strong{color:var(--warn)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.table-wrap{overflow-x:auto;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+tr:last-child td{border-bottom:0}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-body);font-weight:600}
+th{background:var(--sunk);font-weight:600}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.calc p{margin:4px 0}
+.calc .result{font-weight:700;color:var(--accent-ink);margin-top:10px}
+.cta{background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;margin:40px 0;text-align:center}
+.cta p{margin:0 0 16px;opacity:.9}
+.cta a{display:inline-block;background:var(--accent);color:#04130F;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px}
+.cta a.ghost{background:transparent;color:var(--paper);border:1px solid currentColor}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{color:var(--faint);font-size:12.5px;padding-top:18px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:40px;display:grid;gap:6px}
+footer a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Muss ich Auszahlungen von Prop-Firmen versteuern?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Auszahlungen von Prop-Firmen sind in Deutschland steuerpflichtig, auch wenn du auf einem simulierten Konto gehandelt hast und die Firma im Ausland sitzt. Steuerfrei bleiben sie nur, wenn sie als sonstige Einkünfte gelten und dein Gewinn daraus unter 256 € im Jahr liegt, oder wenn dein gesamtes Einkommen unter dem Grundfreibetrag bleibt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gilt für Prop Trading die Abgeltungsteuer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Die Abgeltungsteuer gilt nur für Erträge aus eigenem Kapital. Beim Prop Trading wirst du für deine Leistung bezahlt, deshalb gilt dein persönlicher Einkommensteuersatz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Muss ich für Prop Trading ein Gewerbe anmelden?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wenn du regelmäßig und auf Dauer handelst und Auszahlungen erzielst, spricht viel für ein Gewerbe. Bei einer einzelnen, gelegentlichen Auszahlung kann auch eine Einordnung als sonstige Einkünfte ohne Gewerbe in Frage kommen. Eine feste Regel gibt es nicht, kläre es mit einem Steuerberater."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich Challenge-Gebühren von der Steuer absetzen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Challenge- und Reset-Gebühren, Abos, Plattform- und Datengebühren gehören zu den Kosten deiner Tätigkeit, auch für nicht bestandene Prüfungen. Bei Gewerbe sind es Betriebsausgaben, bei sonstigen Einkünften Werbungskosten."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Muss ich auf Prop-Auszahlungen Umsatzsteuer zahlen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In der Regel nicht in Deutschland, weil die Prop-Firmen im Ausland sitzen. Bei Firmen in der EU wie FTMO gilt das Reverse-Charge-Verfahren, bei Firmen in den USA fällt keine deutsche Umsatzsteuer an. Meldepflichten können trotzdem bestehen."
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Payout-Kompass">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://payout-kompass.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payout-Kompass: Wann kannst du auszahlen? Rechner und Ratgeber für Prop-Trader">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header>
+  <a class="back" href="/">← Zum Payout-Kompass Rechner</a>
+</header>
+
+<main>
+<article>
+  <div class="eyebrow">Ratgeber</div>
+  <h1>Prop Trading Steuern in Deutschland 2026: Was Funded Trader wissen müssen</h1>
+  <div class="meta">Stand: Dezember 2026 · Lesezeit ca. 8 Minuten</div>
+
+  <p class="lead">Die erste Auszahlung von Topstep, Apex oder FTMO ist da. Und dann die Frage: Wie versteuere ich das? Die ehrliche Antwort lautet, dass es in Deutschland dafür noch keine klare Regel gibt. Dieser Ratgeber erklärt, welche Möglichkeiten es gibt, was du absetzen kannst und was du vor der ersten Auszahlung klären solltest.</p>
+
+  <div class="box warn">
+    <strong>Wichtig:</strong> Das ist keine Steuerberatung. Für Auszahlungen von Prop-Firmen gibt es bisher keine gefestigte Rechtsprechung und keine Anweisung der Finanzverwaltung. Finanzämter entscheiden im Einzelfall unterschiedlich. Kläre deine Situation am besten vor der ersten Auszahlung mit einem Steuerberater.
+  </div>
+
+  <div class="box">
+    <strong>Das Wichtigste in Kürze</strong>
+    <ul>
+      <li>Auszahlungen von Prop-Firmen sind <strong>keine Kapitalerträge</strong>. Die Abgeltungsteuer von 25 % gilt nicht.</li>
+      <li>Sie werden mit deinem <strong>persönlichen Einkommensteuersatz</strong> besteuert, je nach Einkommen von 0 % bis 45 %.</li>
+      <li>Ob sie als <strong>gewerbliche Einkünfte</strong> (§ 15 EStG) oder als <strong>sonstige Einkünfte</strong> (§ 22 Nr. 3 EStG) zählen, ist umstritten. Wer regelmäßig handelt, landet eher beim Gewerbe.</li>
+      <li>Challenge-Gebühren, Resets und Abos kannst du in beiden Fällen von deinen Einnahmen abziehen, auch für Prüfungen, die du nicht bestanden hast.</li>
+      <li>Umsatzsteuer fällt in Deutschland meist nicht an, weil die Prop-Firmen im Ausland sitzen.</li>
+    </ul>
+  </div>
+
+  <h2>Warum keine Abgeltungsteuer?</h2>
+  <p>Die Abgeltungsteuer gilt für Erträge aus deinem eigenen Kapital: Zinsen, Dividenden oder Gewinne aus eigenen Aktien und Futures. Beim Prop Trading setzt du aber kein eigenes Geld ein. Du handelst auf einem simulierten Konto, und die Firma bezahlt dich für deine Leistung mit einem Anteil am simulierten Gewinn. Steuerlich ist das eher wie ein Honorar für eine Dienstleistung, nicht wie ein Kursgewinn. Deshalb gilt dein normaler Einkommensteuersatz.</p>
+
+  <h2>Gewerbe oder sonstige Einkünfte?</h2>
+  <p>Für die Einordnung gibt es zwei Möglichkeiten. Welche bei dir greift, hängt vor allem davon ab, wie regelmäßig und planmäßig du handelst.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Sonstige Einkünfte (§ 22 Nr. 3 EStG)</th><th>Gewerbe (§ 15 EStG)</th></tr></thead>
+      <tbody>
+        <tr><td>Typischer Fall</td><td>gelegentlich, einzelne Auszahlung</td><td>regelmäßig, auf Dauer angelegt</td></tr>
+        <tr><td>Gewerbeanmeldung</td><td>nein</td><td>ja</td></tr>
+        <tr><td>Steuerfrei bis</td><td>255 € Gewinn im Jahr (Freigrenze)</td><td>kein eigener Freibetrag</td></tr>
+        <tr><td>Gewerbesteuer</td><td>nein</td><td>erst über 24.500 € Gewinn, wird größtenteils angerechnet</td></tr>
+        <tr><td>Kosten absetzbar</td><td>ja, als Werbungskosten</td><td>ja, als Betriebsausgaben</td></tr>
+        <tr><td>Verluste</td><td>nur mit anderen Einkünften dieser Art verrechenbar</td><td>mit allen anderen Einkünften verrechenbar</td></tr>
+        <tr><td>Steuererklärung</td><td>Anlage SO</td><td>Anlage G und Einnahmenüberschussrechnung</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sonstige Einkünfte</h3>
+  <p>§ 22 Nr. 3 EStG ist ein Auffangtatbestand für Leistungen, die in keine andere Einkunftsart passen, typischerweise für gelegentliche Tätigkeiten. Wichtig ist die Freigrenze: Liegt dein Gewinn aus solchen Leistungen im Jahr unter 256 €, ist er steuerfrei. Ab 256 € ist der ganze Betrag steuerpflichtig, nicht nur der Teil darüber. Ein Gewerbe musst du dafür nicht anmelden.</p>
+  <p>Der Haken: Verluste, etwa aus vielen bezahlten Challenges ohne Auszahlung, kannst du nur mit Gewinnen aus derselben Einkunftsart verrechnen, nicht mit deinem Gehalt.</p>
+
+  <h3>Gewerbliche Einkünfte</h3>
+  <p>Ein Gewerbe liegt vor, wenn du selbständig, nachhaltig und mit Gewinnabsicht am Wirtschaftsleben teilnimmst. Wer über Monate mehrere Konten handelt, regelmäßig Challenges kauft und Auszahlungen beantragt, erfüllt das schnell. Viele Steuerberater, die Prop-Trader betreuen, ordnen die Auszahlungen deshalb als gewerbliche Einkünfte ein.</p>
+  <p>Dann musst du ein Gewerbe anmelden und eine Einnahmenüberschussrechnung abgeben. Das klingt nach viel, hat aber Vorteile: Verluste aus dem Anfang, etwa aus gescheiterten Challenges, kannst du mit deinem Gehalt verrechnen. Gewerbesteuer zahlst du als Einzelunternehmer erst, wenn dein Gewinn über 24.500 € im Jahr liegt, und auch dann wird sie zum großen Teil auf deine Einkommensteuer angerechnet.</p>
+
+  <h2>Wie viel Steuer zahle ich?</h2>
+  <p>Deine Prop-Einkünfte kommen zu deinem übrigen Einkommen dazu, zum Beispiel zu deinem Gehalt. Auf die Summe gilt der normale Einkommensteuertarif. Bis zum Grundfreibetrag, 2026 sind das 12.348 €, zahlst du gar keine Einkommensteuer. Darüber steigt der Steuersatz schrittweise an, bis auf 42 % und für sehr hohe Einkommen 45 %. Dazu kommen gegebenenfalls Solidaritätszuschlag und Kirchensteuer.</p>
+  <p>Wichtig für die Planung: Leg von jeder Auszahlung einen Teil für die Steuer zurück. Die Prop-Firma behält nichts ein, die Steuer zahlst du später mit der Steuererklärung oder über Vorauszahlungen, die das Finanzamt festsetzt.</p>
+
+  <h2>Was du absetzen kannst</h2>
+  <p>Egal, welche Einordnung bei dir gilt: Kosten, die mit dem Prop Trading zusammenhängen, ziehst du von deinen Einnahmen ab. Dazu gehören zum Beispiel:</p>
+  <ul>
+    <li>Challenge- und Evaluation-Gebühren, auch für nicht bestandene Prüfungen</li>
+    <li>Reset-Gebühren, monatliche Abos und Aktivierungsgebühren</li>
+    <li>Gebühren für Plattformen, Charting-Software und Marktdaten</li>
+    <li>Hardware wie Laptop oder Monitore, anteilig nach beruflicher Nutzung</li>
+    <li>Weiterbildung zum Trading, zum Beispiel Kurse und Bücher</li>
+  </ul>
+  <p>Gerade am Anfang ist das viel Geld: Wer zehn Challenges kauft und erst bei der elften ausgezahlt wird, kann alle elf Gebühren ansetzen. Heb dafür alle Rechnungen und Kontoauszüge auf.</p>
+
+  <h2>Umsatzsteuer</h2>
+  <p>Steuerlich erbringst du eine Dienstleistung an die Prop-Firma. Bei Leistungen an Unternehmen im Ausland wird die Umsatzsteuer in der Regel dort fällig, wo der Kunde sitzt. Für dich heißt das:</p>
+  <ul>
+    <li><strong>Firma außerhalb der EU</strong> (zum Beispiel Topstep, Apex oder MyFundedFutures in den USA): In Deutschland fällt keine Umsatzsteuer an.</li>
+    <li><strong>Firma in der EU</strong> (zum Beispiel FTMO in Tschechien): Es gilt das Reverse-Charge-Verfahren. Du stellst deine Leistung ohne deutsche Umsatzsteuer in Rechnung, mit dem Hinweis, dass der Empfänger die Steuer schuldet. Je nach Situation musst du diese Umsätze trotzdem beim Finanzamt melden.</li>
+  </ul>
+  <p>Als Kleinunternehmer musst du keine Umsatzsteuer ausweisen, solange dein Umsatz im Vorjahr nicht über 25.000 € und im laufenden Jahr nicht über 100.000 € liegt. Welche Meldungen bei Leistungen ins EU-Ausland trotzdem nötig sind, klärst du am besten mit deinem Steuerberater.</p>
+
+  <h2>Auszahlungen in Dollar</h2>
+  <p>Fast alle Prop-Firmen zahlen in US-Dollar aus. Für die Steuer musst du die Beträge in Euro umrechnen. Am einfachsten nimmst du den Betrag, der tatsächlich auf deinem Euro-Konto angekommen ist, oder den Kurs am Tag des Geldeingangs. Wichtig ist, dass du eine Methode wählst und dabei bleibst.</p>
+
+  <h2>Checkliste vor der ersten Auszahlung</h2>
+  <ol>
+    <li><strong>Steuerberater fragen:</strong> Kläre, ob in deinem Fall Gewerbe oder sonstige Einkünfte vorliegen und welche Meldungen du abgeben musst.</li>
+    <li><strong>Gewerbe anmelden, falls nötig:</strong> Beim Gewerbeamt deiner Stadt, oft online. Innerhalb eines Monats füllst du außerdem den Fragebogen zur steuerlichen Erfassung über ELSTER aus.</li>
+    <li><strong>Getrenntes Konto nutzen:</strong> Ein eigenes Konto für Auszahlungen und Gebühren spart später viel Sucharbeit.</li>
+    <li><strong>Alles aufheben:</strong> Rechnungen der Challenges, Auszahlungsbelege der Prop-Firma, Kontoauszüge und die Geschäftsbedingungen der Firma.</li>
+    <li><strong>Steuer zurücklegen:</strong> Leg einen festen Anteil jeder Auszahlung auf ein Extra-Konto. Wie viel, hängt von deinem übrigen Einkommen ab.</li>
+  </ol>
+
+  <h2>Typische Fehler</h2>
+  <ul>
+    <li><strong>„Das ist doch nur ein Demokonto“:</strong> Die Auszahlung ist echtes Geld und damit steuerpflichtig, auch wenn das Konto simuliert war.</li>
+    <li><strong>„Die Firma sitzt im Ausland, das sieht keiner“:</strong> In Deutschland wird dein weltweites Einkommen besteuert. Zahlungseingänge auf deinem Konto sind für das Finanzamt nachvollziehbar.</li>
+    <li><strong>Mit Abgeltungsteuer rechnen:</strong> Wer nur 25 % zurücklegt, kann bei höherem Einkommen eine böse Nachzahlung bekommen.</li>
+    <li><strong>Kosten vergessen:</strong> Wer gescheiterte Challenges nicht ansetzt, zahlt unnötig zu viel Steuer.</li>
+  </ul>
+
+  <div class="cta">
+    <p>Wann kannst du deine nächste Auszahlung beantragen, und wie viel kommt an?</p>
+    <a href="/">Zum Payout-Kompass Rechner</a>
+    <a class="ghost" href="/vergleich">Prop-Firmen vergleichen</a>
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <details>
+    <summary>Muss ich Auszahlungen von Prop-Firmen versteuern?</summary>
+    <p>Ja. Auszahlungen von Prop-Firmen sind in Deutschland steuerpflichtig, auch wenn du auf einem simulierten Konto gehandelt hast und die Firma im Ausland sitzt. Steuerfrei bleiben sie nur, wenn sie als sonstige Einkünfte gelten und dein Gewinn daraus unter 256 € im Jahr liegt, oder wenn dein gesamtes Einkommen unter dem Grundfreibetrag bleibt.</p>
+  </details>
+  <details>
+    <summary>Gilt für Prop Trading die Abgeltungsteuer?</summary>
+    <p>Nein. Die Abgeltungsteuer gilt nur für Erträge aus eigenem Kapital. Beim Prop Trading wirst du für deine Leistung bezahlt, deshalb gilt dein persönlicher Einkommensteuersatz.</p>
+  </details>
+  <details>
+    <summary>Muss ich für Prop Trading ein Gewerbe anmelden?</summary>
+    <p>Wenn du regelmäßig und auf Dauer handelst und Auszahlungen erzielst, spricht viel für ein Gewerbe. Bei einer einzelnen, gelegentlichen Auszahlung kann auch eine Einordnung als sonstige Einkünfte ohne Gewerbe in Frage kommen. Eine feste Regel gibt es nicht, kläre es mit einem Steuerberater.</p>
+  </details>
+  <details>
+    <summary>Kann ich Challenge-Gebühren von der Steuer absetzen?</summary>
+    <p>Ja. Challenge- und Reset-Gebühren, Abos, Plattform- und Datengebühren gehören zu den Kosten deiner Tätigkeit, auch für nicht bestandene Prüfungen. Bei Gewerbe sind es Betriebsausgaben, bei sonstigen Einkünften Werbungskosten.</p>
+  </details>
+  <details>
+    <summary>Muss ich auf Prop-Auszahlungen Umsatzsteuer zahlen?</summary>
+    <p>In der Regel nicht in Deutschland, weil die Prop-Firmen im Ausland sitzen. Bei Firmen in der EU wie FTMO gilt das Reverse-Charge-Verfahren, bei Firmen in den USA fällt keine deutsche Umsatzsteuer an. Meldepflichten können trotzdem bestehen.</p>
+  </details>
+</article>
+</main>
+
+<footer>
+  <span>Alle Angaben ohne Gewähr, Stand Dezember 2026. Keine Steuer- oder Rechtsberatung. Die steuerliche Einordnung von Prop-Trading-Auszahlungen ist in Deutschland nicht abschließend geklärt. Gesetzestexte: <a href="https://www.gesetze-im-internet.de/estg/__22.html" rel="nofollow noopener" target="_blank">§ 22 EStG</a>, <a href="https://www.gesetze-im-internet.de/estg/__15.html" rel="nofollow noopener" target="_blank">§ 15 EStG</a>, <a href="https://www.gesetze-im-internet.de/gewstg/__11.html" rel="nofollow noopener" target="_blank">§ 11 GewStG</a>, <a href="https://www.gesetze-im-internet.de/ustg_1980/__3a.html" rel="nofollow noopener" target="_blank">§ 3a UStG</a>, <a href="https://www.gesetze-im-internet.de/ustg_1980/__13b.html" rel="nofollow noopener" target="_blank">§ 13b UStG</a> und <a href="https://www.gesetze-im-internet.de/ustg_1980/__19.html" rel="nofollow noopener" target="_blank">§ 19 UStG</a>.</span>
+  <span>Unabhängiges Angebot. Keine Anlage- oder Steuerberatung.</span>
+  <span><a href="/vergleich">Prop Firm Vergleich</a> · <a href="/topstep-auszahlungsregeln">Topstep Auszahlungsregeln</a> · <a href="/apex-auszahlungsregeln">Apex Auszahlungsregeln</a> · <a href="/myfundedfutures-auszahlungsregeln">MyFundedFutures Auszahlungsregeln</a> · <a href="/ftmo-futures-auszahlungsregeln">FTMO Futures Auszahlungsregeln</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+</footer>
+
+<script data-goatcounter="https://aley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
