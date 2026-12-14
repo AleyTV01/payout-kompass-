@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Lucid Trading Auszahlungsregeln 2026: LucidFlex, Pro, Daily, Direct erklärt | Payout-Kompass</title>
+<meta name="description" content="Lucid Trading auf Deutsch: LucidFlex, LucidPro, LucidDaily und LucidDirect im Vergleich. Wann du auszahlen kannst, wie viel pro Auszahlung geht und welche Konsistenzregeln gelten.">
+<link rel="canonical" href="https://payout-kompass.de/lucid-trading-auszahlungsregeln">
+<meta property="og:title" content="Lucid Trading Auszahlungsregeln 2026 einfach erklärt">
+<meta property="og:description" content="LucidFlex, Pro, Daily und Direct: Auszahlungsregeln, Puffer, Konsistenzregeln und Höchstbeträge von Lucid Trading einfach erklärt.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://payout-kompass.de/lucid-trading-auszahlungsregeln">
+<style>
+:root{
+  --bg:#F3F5F4; --paper:#FFFFFF; --sunk:#E7ECEA; --line:#D3DBD8; --ink:#11201C; --muted:#4F5F5A; --faint:#81908B;
+  --accent:#0E7A63; --accent-ink:#0A5A49; --accent-soft:#D5EDE6; --warn:#B26B00; --warn-soft:#F7E8CC;
+  --f-display:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1412; --paper:#141E1B; --sunk:#1B2824; --line:#2A3A35; --ink:#E7EFEC; --muted:#A3B4AE; --faint:#6F817B;
+  --accent:#3CC4A0; --accent-ink:#6FDDBF; --accent-soft:#163A31; --warn:#F0B049; --warn-soft:#3A2E16; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-top:28px}
+a{color:var(--accent-ink)}
+.back{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:22px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.15;margin:14px 0 8px}
+.meta{color:var(--faint);font-size:14px;margin-bottom:22px}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin:44px 0 10px;line-height:1.25}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+p,li{margin:0 0 12px}
+.lead{font-size:18.5px;color:var(--muted)}
+.box{background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:20px 0}
+.box.warn{background:var(--warn-soft)}
+.box.warn strong{color:var(--warn)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.table-wrap{overflow-x:auto;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+tr:last-child td{border-bottom:0}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-body);font-weight:600}
+th{background:var(--sunk);font-weight:600}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.calc p{margin:4px 0}
+.calc .result{font-weight:700;color:var(--accent-ink);margin-top:10px}
+.cta{background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;margin:40px 0;text-align:center}
+.cta p{margin:0 0 16px;opacity:.9}
+.cta a{display:inline-block;background:var(--accent);color:#04130F;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px}
+.cta a.ghost{background:transparent;color:var(--paper);border:1px solid currentColor}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--muted)}
+footer{color:var(--faint);font-size:12.5px;padding-top:18px;padding-bottom:40px;border-top:1px solid var(--line);margin-top:40px;display:grid;gap:6px}
+footer a{color:inherit}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wann kann ich bei LucidFlex auszahlen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sobald du im aktuellen Zyklus 5 Tage mit dem Mindestgewinn hast (50K: 150 $) und insgesamt im Plus bist. Es gibt kein festes Auszahlungsfenster, du kannst an jedem Tag beantragen, an dem alles erfüllt ist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie viel kann ich bei LucidFlex auszahlen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "50 % deines Gewinns, mindestens 500 $ und höchstens 1.000 $ (25K), 2.000 $ (50K), 2.500 $ (100K) oder 3.000 $ (150K). Die Obergrenze steigt bei Flex nicht mit weiteren Auszahlungen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hat Lucid Trading eine Konsistenzregel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Das hängt vom Modell ab. LucidFlex hat 40 % (gegen Aufpreis 50 %) nur in der Prüfung, LucidDaily 50 % nur in der Prüfung. LucidPro hat 40 % nur im Funded-Konto, LucidDirect 20 % im Funded-Konto."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie schnell zahlt Lucid aus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nach der Freigabe wird der Betrag innerhalb weniger Minuten vom Konto abgebucht und laut Lucid innerhalb von 2 Werktagen an deine Zahlungsmethode überwiesen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Muss ich Lucid-Auszahlungen in Deutschland versteuern?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Auszahlungen von Prop-Firmen sind in Deutschland steuerpflichtig, auch wenn die Firma in den USA sitzt. Mehr dazu im Ratgeber Prop Trading Steuern."
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Payout-Kompass">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://payout-kompass.de/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Payout-Kompass: Wann kannst du auszahlen? Rechner und Ratgeber für Prop-Trader">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header>
+  <a class="back" href="/">← Zum Payout-Kompass Rechner</a>
+</header>
+
+<main>
+<article>
+  <div class="eyebrow">Ratgeber</div>
+  <h1>Lucid Trading Auszahlungsregeln 2026: LucidFlex, Pro, Daily und Direct einfach erklärt</h1>
+  <div class="meta">Stand: Dezember 2026 · Lesezeit ca. 7 Minuten</div>
+
+  <p class="lead">Lucid Trading gehört zu den Futures-Prop-Firmen, über die 2026 am meisten gesprochen wird: einmalige Gebühr, keine Aktivierungsgebühr und schnelle Auszahlungen. Lucid hat aber vier Kontomodelle mit ganz unterschiedlichen Auszahlungsregeln. Hier steht auf Deutsch, wie LucidFlex, LucidPro, LucidDaily und LucidDirect funktionieren und welches zu dir passt.</p>
+
+  <div class="box">
+    <strong>Das Wichtigste in Kürze</strong>
+    <ul>
+      <li>Vier Modelle: <strong>Flex</strong>, <strong>Pro</strong> und <strong>Daily</strong> mit Prüfung, <strong>Direct</strong> ohne Prüfung. Größen von 25K bis 150K.</li>
+      <li>Einmalige Gebühr, keine Monatsgebühr, keine Aktivierungsgebühr.</li>
+      <li>Max. Verlust bei allen Modellen: nachziehend zum Tagesende.</li>
+      <li>Du bekommst 90&nbsp;%. Jede Auszahlung muss mindestens 500&nbsp;$ betragen.</li>
+      <li>Bei Flex, Pro und Direct sind pro Konto 5 Auszahlungen möglich, danach geht es Richtung Live-Konto. Bei Daily gibt es keine Obergrenze je Auszahlung.</li>
+    </ul>
+  </div>
+
+  <h2>Die vier Modelle im Überblick</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>50K-Konto</th><th>LucidFlex</th><th>LucidPro</th><th>LucidDaily</th><th>LucidDirect</th></tr></thead>
+      <tbody>
+        <tr><td>Prüfung</td><td>3.000&nbsp;$ Ziel</td><td>3.000&nbsp;$ Ziel</td><td>3.000&nbsp;$ Ziel</td><td>keine</td></tr>
+        <tr><td>Konsistenz in der Prüfung</td><td>40&nbsp;% (50&nbsp;% gegen Aufpreis)</td><td>keine</td><td>50&nbsp;%</td><td>–</td></tr>
+        <tr><td>Max. Verlust</td><td>2.000&nbsp;$</td><td>2.000&nbsp;$</td><td>2.000&nbsp;$</td><td>2.000&nbsp;$</td></tr>
+        <tr><td>Tageslimit im Funded-Konto</td><td>wählbar</td><td>1.200&nbsp;$</td><td>1.200&nbsp;$</td><td>1.200&nbsp;$</td></tr>
+        <tr><td>Bedingung je Auszahlung</td><td>5 Tage à 150&nbsp;$ und Gewinn im Zyklus</td><td>500&nbsp;$ Gewinn, 40-%-Regel, Kontostand über 52.100&nbsp;$</td><td>Kontostand über 52.100&nbsp;$ und Gewinn seit letzter Auszahlung</td><td>3.000&nbsp;$ Gewinn (ab der 2. Auszahlung 2.500&nbsp;$), 20-%-Regel</td></tr>
+        <tr><td>Max. je Auszahlung</td><td>50&nbsp;% des Gewinns, max. 2.000&nbsp;$</td><td>2.000&nbsp;$, ab der 2. Auszahlung 2.500&nbsp;$</td><td>alles über dem Puffer</td><td>2.000&nbsp;$, ab der 4. Auszahlung 2.500&nbsp;$</td></tr>
+        <tr><td>Konsistenz im Funded-Konto</td><td>keine</td><td>40&nbsp;%</td><td>keine</td><td>20&nbsp;%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>LucidFlex</h2>
+  <p>LucidFlex ist das bekannteste Modell. Lucid selbst nennt es das einfachste Auszahlungssystem der Branche, und im Funded-Konto stimmt das auch: kein Puffer, keine Konsistenzregel.</p>
+  <p><strong>Prüfung:</strong> Gewinnziel erreichen, ohne dass ein einzelner Tag mehr als 40&nbsp;% des Gewinns ausmacht. Gegen Aufpreis gilt 50&nbsp;%. Mit 40&nbsp;% brauchst du mindestens 3 Tage, mit 50&nbsp;% mindestens 2. Ein Tageslimit kannst du beim Kauf an- oder abwählen.</p>
+  <p><strong>Auszahlung:</strong> Du brauchst 5 Tage mit einem Mindestgewinn und musst im laufenden Zyklus insgesamt im Plus sein, schon 1&nbsp;$ reicht. Dann darfst du 50&nbsp;% deines Gewinns auszahlen, bis zur Obergrenze. Nach jeder Auszahlung beginnt die Zählung der Gewinntage von vorn.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>LucidFlex</th><th>25K</th><th>50K</th><th>100K</th><th>150K</th></tr></thead>
+      <tbody>
+        <tr><td>Gewinnziel</td><td>1.250&nbsp;$</td><td>3.000&nbsp;$</td><td>6.000&nbsp;$</td><td>9.000&nbsp;$</td></tr>
+        <tr><td>Max. Verlust</td><td>1.000&nbsp;$</td><td>2.000&nbsp;$</td><td>3.000&nbsp;$</td><td>4.500&nbsp;$</td></tr>
+        <tr><td>Gewinntag ab</td><td>100&nbsp;$</td><td>150&nbsp;$</td><td>200&nbsp;$</td><td>250&nbsp;$</td></tr>
+        <tr><td>Max. je Auszahlung</td><td>1.000&nbsp;$</td><td>2.000&nbsp;$</td><td>2.500&nbsp;$</td><td>3.000&nbsp;$</td></tr>
+        <tr><td>Kontrakte (Mini)</td><td>2</td><td>4</td><td>6</td><td>10</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>LucidPro</h2>
+  <p>Bei LucidPro ist es andersherum: Die Prüfung ist leicht, du kannst sie an einem Tag bestehen und es gibt keine Konsistenzregel. Dafür sind die Regeln im Funded-Konto strenger. Vor jeder Auszahlung müssen drei Dinge erfüllt sein:</p>
+  <ol>
+    <li><strong>Mindestgewinn im Zyklus:</strong> 250&nbsp;$ (25K), 500&nbsp;$ (50K), 750&nbsp;$ (100K) oder 1.000&nbsp;$ (150K).</li>
+    <li><strong>40-%-Regel:</strong> Dein bester Tag darf höchstens 40&nbsp;% des Gewinns im Zyklus sein.</li>
+    <li><strong>Puffer:</strong> Dein Kontostand muss über dem Puffer liegen, also Startkapital plus anfänglicher max. Verlust plus 100&nbsp;$. Aus dem Puffer selbst kannst du nichts auszahlen.</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>LucidPro</th><th>25K</th><th>50K</th><th>100K</th><th>150K</th></tr></thead>
+      <tbody>
+        <tr><td>Puffer</td><td>26.100&nbsp;$</td><td>52.100&nbsp;$</td><td>103.100&nbsp;$</td><td>154.600&nbsp;$</td></tr>
+        <tr><td>Max. 1. Auszahlung</td><td>1.000&nbsp;$</td><td>2.000&nbsp;$</td><td>2.500&nbsp;$</td><td>3.000&nbsp;$</td></tr>
+        <tr><td>Max. ab 2. Auszahlung</td><td>1.500&nbsp;$</td><td>2.500&nbsp;$</td><td>3.000&nbsp;$</td><td>3.500&nbsp;$</td></tr>
+        <tr><td>Kontostand für die volle 1. Auszahlung</td><td>27.100&nbsp;$</td><td>54.100&nbsp;$</td><td>105.600&nbsp;$</td><td>157.600&nbsp;$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>LucidDaily</h2>
+  <p>LucidDaily hat in der Prüfung eine 50-%-Konsistenzregel. Im Funded-Konto gibt es dann weder Konsistenzregel noch Obergrenze je Auszahlung: Auszahlbar ist alles, was über dem Puffer liegt, sobald du seit der letzten Auszahlung im Plus bist. Es gilt ein festes Tageslimit von 600&nbsp;$ (25K), 1.200&nbsp;$ (50K), 1.800&nbsp;$ (100K) oder 2.700&nbsp;$ (150K).</p>
+  <p>Statt einer Auszahlungsgrenze gibt es einen maximalen Tagesgewinn: 6.000&nbsp;$ (25K), 8.000&nbsp;$ (50K), 10.000&nbsp;$ (100K) oder 12.000&nbsp;$ (150K). Wer ihn erreicht, wird automatisch in ein Live-Konto verschoben.</p>
+
+  <h2>LucidDirect: ohne Prüfung</h2>
+  <p>Bei LucidDirect kaufst du direkt ein Funded-Konto. Das kostet mehr, und die Auszahlungsregeln sind die strengsten bei Lucid:</p>
+  <ul>
+    <li><strong>Gewinnziel pro Zyklus:</strong> Vor der 1. Auszahlung 3.000&nbsp;$ (50K), danach 2.500&nbsp;$. Bei 25K sind es 1.500&nbsp;$ und 1.250&nbsp;$.</li>
+    <li><strong>20-%-Regel:</strong> Dein bester Tag darf höchstens 20&nbsp;% des Gewinns im Zyklus sein. Du brauchst also mindestens 5 Gewinntage, realistisch eher mehr.</li>
+    <li><strong>Obergrenze:</strong> 50K: 2.000&nbsp;$ für die Auszahlungen 1 bis 3, danach 2.500&nbsp;$.</li>
+  </ul>
+  <p>Ab 50K hat Direct ein Tageslimit. Dadurch kannst du Auszahlungen auch während der Handelszeit beantragen, aus dem Gewinn des laufenden Tages.</p>
+
+  <h2>Wie viel kann ich aus einem Konto maximal holen?</h2>
+  <p>Bei Flex, Pro und Direct sind pro Konto 5 Auszahlungen möglich. Beispiel 50K, nach deinem Anteil von 90&nbsp;%:</p>
+  <div class="calc">
+    <p><strong>LucidFlex 50K:</strong> 5 × 2.000&nbsp;$ = 10.000&nbsp;$, davon 90&nbsp;% = <strong>9.000&nbsp;$</strong></p>
+    <p><strong>LucidPro 50K:</strong> 2.000&nbsp;$ + 4 × 2.500&nbsp;$ = 12.000&nbsp;$, davon 90&nbsp;% = <strong>10.800&nbsp;$</strong></p>
+    <p><strong>LucidDirect 50K:</strong> 3 × 2.000&nbsp;$ + 2 × 2.500&nbsp;$ = 11.000&nbsp;$, davon 90&nbsp;% = <strong>9.900&nbsp;$</strong></p>
+  </div>
+  <p>Bei Flex brauchst du für jede volle Auszahlung von 2.000&nbsp;$ mindestens 4.000&nbsp;$ Gewinn auf dem Konto, weil nur die Hälfte auszahlbar ist.</p>
+
+  <h2>Live-Konto</h2>
+  <p>Nach der 5. Auszahlung bei Flex, Pro oder Direct prüft Lucid, ob du in ein Live-Konto wechselst. Bei Daily passiert das, wenn du den maximalen Tagesgewinn erreichst. Im Live-Konto gibt es laut Lucid einen wiederholbaren Bonus, wenn du ein Gewinnziel über 20 Handelstage erreichst. Einen Anspruch auf das Live-Konto hast du nicht.</p>
+
+  <h2>Was kostet Lucid?</h2>
+  <p>Alle Modelle kosten eine einmalige Gebühr. Laut Preisseite kostet zum Beispiel LucidPro 50K 180&nbsp;$, mit Gutschein 126&nbsp;$ (Stand Dezember 2026). Ein Reset kostet ungefähr so viel wie das Konto. Lucid erlaubt höchstens 5 Funded-Konten pro Haushalt. Preise und Gutscheine ändern sich oft, prüf den aktuellen Preis an der Kasse.</p>
+
+  <h2>Typische Fehler</h2>
+  <ul>
+    <li><strong>Nach dem Antrag weiterhandeln:</strong> Fällt dein Kontostand vor der Freigabe unter den Puffer oder unter das Gewinnziel, kann Lucid den Antrag ablehnen. Handle so, als wäre das Geld schon abgebucht.</li>
+    <li><strong>Antrag zurückziehen wollen:</strong> Auszahlungsanträge sind endgültig und lassen sich nicht ändern oder stornieren.</li>
+    <li><strong>Großer Tag bei Pro oder Direct:</strong> Ein Tag mit 1.000&nbsp;$ verlangt bei Pro mindestens 2.500&nbsp;$ Gewinn im Zyklus, bei Direct sogar 5.000&nbsp;$.</li>
+    <li><strong>Die Hälfte vergessen:</strong> Bei Flex sind nur 50&nbsp;% des Gewinns auszahlbar, nicht alles über der Verlustgrenze.</li>
+  </ul>
+
+  <div class="cta">
+    <p>Vergleiche Lucid mit Topstep, Apex, MyFundedFutures, FundedNext und weiteren Futures-Firmen.</p>
+    <a href="/vergleich">Zum Prop-Firmen-Vergleich</a>
+    <a class="ghost" href="/">Zum Auszahlungsrechner</a>
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <details>
+    <summary>Wann kann ich bei LucidFlex auszahlen?</summary>
+    <p>Sobald du im aktuellen Zyklus 5 Tage mit dem Mindestgewinn hast (50K: 150&nbsp;$) und insgesamt im Plus bist. Es gibt kein festes Auszahlungsfenster, du kannst an jedem Tag beantragen, an dem alles erfüllt ist.</p>
+  </details>
+  <details>
+    <summary>Wie viel kann ich bei LucidFlex auszahlen?</summary>
+    <p>50&nbsp;% deines Gewinns, mindestens 500&nbsp;$ und höchstens 1.000&nbsp;$ (25K), 2.000&nbsp;$ (50K), 2.500&nbsp;$ (100K) oder 3.000&nbsp;$ (150K). Die Obergrenze steigt bei Flex nicht mit weiteren Auszahlungen.</p>
+  </details>
+  <details>
+    <summary>Hat Lucid Trading eine Konsistenzregel?</summary>
+    <p>Das hängt vom Modell ab. LucidFlex hat 40&nbsp;% (gegen Aufpreis 50&nbsp;%) nur in der Prüfung, LucidDaily 50&nbsp;% nur in der Prüfung. LucidPro hat 40&nbsp;% nur im Funded-Konto, LucidDirect 20&nbsp;% im Funded-Konto.</p>
+  </details>
+  <details>
+    <summary>Wie schnell zahlt Lucid aus?</summary>
+    <p>Nach der Freigabe wird der Betrag innerhalb weniger Minuten vom Konto abgebucht und laut Lucid innerhalb von 2 Werktagen an deine Zahlungsmethode überwiesen.</p>
+  </details>
+  <details>
+    <summary>Muss ich Lucid-Auszahlungen in Deutschland versteuern?</summary>
+    <p>Ja. Auszahlungen von Prop-Firmen sind in Deutschland steuerpflichtig, auch wenn die Firma in den USA sitzt. Mehr dazu im Ratgeber <a href="/prop-trading-steuern">Prop Trading Steuern</a>.</p>
+  </details>
+</article>
+</main>
+
+<footer>
+  <span>Alle Angaben ohne Gewähr, Stand Dezember 2026. Quellen: Lucid Trading Help Center zu <a href="https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts" rel="nofollow noopener" target="_blank">LucidFlex-Auszahlungen</a>, <a href="https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account" rel="nofollow noopener" target="_blank">LucidFlex-Prüfung</a>, <a href="https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts" rel="nofollow noopener" target="_blank">LucidPro-Auszahlungen</a>, <a href="https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts" rel="nofollow noopener" target="_blank">LucidDaily-Auszahlungen</a>, <a href="https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives" rel="nofollow noopener" target="_blank">LucidDirect-Auszahlungen</a> und <a href="https://support.lucidtrading.com/en/articles/16558826-new-live-structure" rel="nofollow noopener" target="_blank">Live-Struktur</a>; Preise laut <a href="https://lucidtrading.com" rel="nofollow noopener" target="_blank">lucidtrading.com</a>. Maßgeblich sind die Bedingungen von Lucid Trading.</span>
+  <span>Unabhängiges Angebot, nicht mit Lucid Trading verbunden. Keine Anlage- oder Steuerberatung.</span>
+  <span><a href="/vergleich">Prop Firm Vergleich</a> · <a href="/topstep-auszahlungsregeln">Topstep Auszahlungsregeln</a> · <a href="/apex-auszahlungsregeln">Apex Auszahlungsregeln</a> · <a href="/myfundedfutures-auszahlungsregeln">MyFundedFutures Auszahlungsregeln</a> · <a href="/ftmo-futures-auszahlungsregeln">FTMO Futures Auszahlungsregeln</a> · <a href="/fundednext-futures-auszahlungsregeln">FundedNext Futures Auszahlungsregeln</a> · <a href="/prop-trading-steuern">Prop Trading Steuern</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
+</footer>
+
+<script data-goatcounter="https://aley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
