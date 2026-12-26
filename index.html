@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Payout-Kompass: Auszahlungs- und Drawdown-Rechner für Topstep, Apex, MyFundedFutures, FTMO, FundedNext und Lucid</title>
+<title>Auszahlungsrechner für Prop-Trader | Payout-Kompass</title>
 <meta name="description" content="Kostenloser Rechner für Prop-Trader bei Topstep, Apex, MyFundedFutures, FTMO Futures, FundedNext Futures und Lucid Trading: Puffer bis zur Verlustgrenze, Gewinntage, Konsistenzregel und möglicher Auszahlungsbetrag. Auf Deutsch, deine Daten bleiben im Browser.">
 <meta property="og:title" content="Payout-Kompass für Prop-Trader">
 <meta property="og:description" content="Puffer, Gewinntage und Auszahlung für dein Konto bei Topstep, Apex, MyFundedFutures, FTMO Futures, FundedNext Futures oder Lucid Trading auf einen Blick.">
@@ -168,6 +168,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
       <div class="fld" id="f-start" hidden><label for="startbal">Kontostand direkt nach der letzten Auszahlung ($)</label><input class="inp num" id="startbal" inputmode="decimal" placeholder="z. B. 1500"></div>
       <div class="fld" id="f-pcount" hidden><label for="pcount">So viele Auszahlungen hattest du schon</label><select class="inp" id="pcount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
       <label class="check" id="f-dll"><input type="checkbox" id="dll"><span>Ich habe ein Tageslimit (Daily Loss Limit) gebucht.</span></label>
+      <label class="check" id="f-dllbuy"><input type="checkbox" id="dllbuy"><span>Das Tageslimit war schon beim Kauf der Trading Combine dabei (Kauf ab 2. Juni 2026). Dann gilt die doppelte Obergrenze.</span></label>
 
       <div class="fld">
         <span class="lbl" id="days-lbl">Tagesergebnisse netto (nach Gebühren)</span>
@@ -225,7 +226,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
     <div class="faq">
       <details open><summary>Wie funktioniert die Verlustgrenze (Maximum Loss Limit)?</summary><p>Die Verlustgrenze ist der niedrigste Kontostand, den du erreichen darfst. Sie liegt beim 50K-Konto 2.000 $ unter dem Start, bei 100K 3.000 $ und bei 150K 4.500 $. Am Ende jedes Handelstages zieht sie mit deinem höchsten Tagesendstand nach oben, nach unten geht sie nie. Gezählt wird auch der offene Gewinn oder Verlust während des Tages: Wer die Grenze berührt, verliert das Konto.</p></details>
       <details><summary>Wo liegt die Grenze im Express Funded Account?</summary><p>Ein XFA startet mit 0 $ Kontostand, die Grenze also bei −2.000 $ (50K). Sie zieht mit, bis sie bei 0 $ ankommt, und bleibt dann dort. Nach der ersten Auszahlung liegt sie sofort und dauerhaft bei 0 $. Dein Puffer ist dann genau dein Kontostand.</p></details>
-      <details><summary>Wann kann ich auszahlen?</summary><p>Auf dem Standard-Weg brauchst du 5 Gewinntage mit mindestens 150 $ netto. Sie müssen nicht hintereinander liegen. Ab der zweiten Auszahlung musst du seit der letzten Auszahlung im Plus sein. Pro Antrag gehen höchstens 50 % des Kontostands, beim 50K-Konto bis 2.000 $, bei 100K bis 3.000 $, bei 150K bis 5.000 $. Du behältst 90 %.</p></details>
+      <details><summary>Wann kann ich auszahlen?</summary><p>Auf dem Standard-Weg brauchst du 5 Gewinntage mit mindestens 150 $ netto. Sie müssen nicht hintereinander liegen. Ab der zweiten Auszahlung musst du seit der letzten Auszahlung im Plus sein. Pro Antrag gehen höchstens 50 % des Kontostands, beim 50K-Konto bis 2.000 $, bei 100K bis 3.000 $, bei 150K bis 5.000 $. Du behältst 90 %. Zeitlich begrenzte Aktion: Wer das Tageslimit schon beim Kauf der Trading Combine dazubucht (Kauf ab 2. Juni 2026), bekommt auf beiden Wegen die doppelte Obergrenze.</p></details>
       <details><summary>Was ist der Konsistenz-Weg?</summary><p>Statt 5 Gewinntagen brauchst du 3 Handelstage, und dein bester Tag darf höchstens 40 % deines gesamten Gewinns ausmachen. Dafür sind die Obergrenzen höher: 3.000 $ (50K), 4.000 $ (100K) und 6.000 $ (150K).</p></details>
       <details><summary>Und im Trading Combine?</summary><p>Das Gewinnziel liegt bei 3.000 $ (50K), 6.000 $ (100K) und 9.000 $ (150K). Dein bester Tag darf höchstens 55 % des Gewinns ausmachen. Ist er größer, steigt dein Ziel, bis er 55 % entspricht. Der Rechner zeigt dir das neue Ziel direkt an.</p></details>
       <details><summary>Wie rechnet Apex?</summary><p>Der Rechner nutzt die EOD-Konten von Apex. In der Prüfung brauchst du 3.000 $ (50K), 6.000 $ (100K) oder 9.000 $ (150K) bei 2.000 $, 3.000 $ oder 4.000 $ Verlustgrenze, die zum Tagesende nachzieht. Es gibt ein Tageslimit, aber keine Konsistenzregel. Im Performance-Konto stoppt die Grenze bei Startkapital plus 100 $. Für eine Auszahlung brauchst du 5 Tage mit mindestens 250 $ (50K), 300 $ (100K) oder 350 $ (150K) Gewinn, und kein Tag darf 50 % des Gewinns seit der letzten Auszahlung erreichen. Auszahlbar ist nur, was über Startkapital plus Verlustgrenze plus 100 $ liegt, mit festen Obergrenzen je Auszahlung und höchstens 6 Auszahlungen. Du behältst 100 %. Ausführlich: <a href="apex-auszahlungsregeln">Apex Auszahlungsregeln erklärt</a>.</p></details>
@@ -251,7 +252,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
   </section>
 
   <footer>
-    <span>Unabhängiges Werkzeug. Nicht mit Topstep, Apex oder MyFundedFutures verbunden oder von ihnen geprüft. Alle Namen sind Marken ihrer Inhaber.</span>
+    <span>Unabhängiges Werkzeug. Von keiner der genannten Firmen (Topstep, Apex, MyFundedFutures, FTMO, FundedNext, Lucid) betrieben, beauftragt oder geprüft. Einzelne Links auf unseren Unterseiten, derzeit zu FTMO, sind Partnerlinks und mit * gekennzeichnet. Alle Namen sind Marken ihrer Inhaber.</span>
     <span>Regeln laut den offiziellen Hilfeseiten der Firmen, Stand Dezember 2026, ohne Gewähr. Maßgeblich ist immer das Dashboard deiner Firma. Keine Anlageberatung.</span>
     <span><a href="vergleich">Prop Firm Vergleich</a> · <a href="topstep-auszahlungsregeln">Ratgeber: Topstep Auszahlungsregeln</a> · <a href="apex-auszahlungsregeln">Ratgeber: Apex Auszahlungsregeln</a> · <a href="myfundedfutures-auszahlungsregeln">Ratgeber: MyFundedFutures Auszahlungsregeln</a> · <a href="ftmo-futures-auszahlungsregeln">Ratgeber: FTMO Futures Auszahlungsregeln</a> · <a href="fundednext-futures-auszahlungsregeln">Ratgeber: FundedNext Futures Auszahlungsregeln</a> · <a href="lucid-trading-auszahlungsregeln">Ratgeber: Lucid Trading Auszahlungsregeln</a> · <a href="topstep-vs-apex">Topstep vs. Apex</a> · <a href="prop-trading-deutschland">Ratgeber: Prop Trading Deutschland</a> · <a href="prop-trading-steuern">Ratgeber: Prop Trading Steuern</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Kontakt: payout-kompass@gmx.de</span>
   </footer>
@@ -340,7 +341,7 @@ const dLabel = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return iso |
 
 /* Zustand */
 const LS = "payout-kompass.v1";
-let S = {firm: "topstep", type: "xfa", size: 50, path: "std", plan: "growth", paid: false, startBal: "", pcount: 1, dll: false, days: [], example: false};
+let S = {firm: "topstep", type: "xfa", size: 50, path: "std", plan: "growth", paid: false, startBal: "", pcount: 1, dll: false, dllBuy: false, days: [], example: false};
 function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && Array.isArray(s.days)) S = {...S, ...s}; else loadDemo(); } catch { loadDemo(); } if (!FIRMS[S.firm]) S.firm = "topstep"; norm(); }
 function loadDemo(){
@@ -395,7 +396,7 @@ function compute(st){
     const w = walk(days, start, st.paid ? 0 : -R.mll, st.paid ? 0 : R.mll, 0);
     const profit = w.bal - start;
     const win = days.filter(d => d.pnl >= WIN_DAY).length, traded = days.length;
-    const cap = st.path === "std" ? R.capStd : R.capCons;
+    const cap = (st.path === "std" ? R.capStd : R.capCons) * (st.dll && st.dllBuy ? 2 : 1);
     const consPct = profit > 0 ? best / profit : null;
     const conds = st.path === "std"
       ? [ok(win >= 5, `5 Gewinntage mit mindestens ${usd(WIN_DAY)}: ${Math.min(win, 5)} von 5`),
@@ -630,6 +631,7 @@ function render(rows = true){
   $("#startbal").placeholder = S.firm === "apex" ? `z. B. ${(S.size * 1000 + F.sizes[S.size].mll + 100).toLocaleString("de-DE")}` : S.firm === "mffu" ? `z. B. ${F.sizes[S.size].buffer.toLocaleString("de-DE")}` : S.firm === "ftmo" ? `z. B. ${(S.size * 1000 + 1000).toLocaleString("de-DE")}` : (S.firm === "fnf" || S.firm === "lucid") ? `z. B. ${((F.plans[S.plan][S.size].buffer || S.size * 1000 + 500) + 500).toLocaleString("de-DE")}` : "z. B. 1500";
   $("#f-pcount").hidden = !(funded && S.paid && (S.firm === "apex" || S.firm === "fnf" || S.firm === "lucid")); $("#pcount").value = String(S.pcount || 1);
   $("#f-dll").hidden = !(S.firm === "topstep" || (S.firm === "fnf" && S.plan === "rpro")); $("#dll").checked = S.dll;
+  $("#f-dllbuy").hidden = !(S.firm === "topstep" && funded && S.dll); $("#dllbuy").checked = !!S.dllBuy;
   $("#example").hidden = !S.example;
   $("#days-hint").textContent = funded && S.paid ? "Nur die Tage seit der letzten Auszahlung." : "Alle Tage seit Kontostart.";
   $("#drop-t").textContent = `${F.name}-Export laden`;
@@ -712,6 +714,7 @@ $("#clear").addEventListener("click", () => { S.days = [{date: todayISO(), pnl: 
 $("#rows").addEventListener("input", e => { const t = e.target; if (!t.dataset.k) return; const d = S.days[+t.dataset.i]; if (!d) return; if (t.dataset.k === "date") d.date = t.value; else d.pnl = parseNum(t.value); S.example = false; render(false); });
 $("#paid").addEventListener("change", e => { S.paid = e.target.checked; render(false); });
 $("#dll").addEventListener("change", e => { S.dll = e.target.checked; render(false); });
+$("#dllbuy").addEventListener("change", e => { S.dllBuy = e.target.checked; render(false); });
 $("#startbal").addEventListener("input", e => { S.startBal = e.target.value; render(false); });
 $("#pcount").addEventListener("change", e => { S.pcount = +e.target.value; render(false); });
 $("#csv").addEventListener("change", e => { const f = e.target.files[0]; if (f) importFile(f); e.target.value = ""; });
